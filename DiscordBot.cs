@@ -1,5 +1,7 @@
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
@@ -17,6 +19,7 @@ internal sealed class DiscordBot(
     private readonly IReadOnlyDictionary<string, string> sourceNames = story.Sources.Append(WorldBackground)
         .ToDictionary(source => source.Id, source => source.Name);
     private readonly CharacterAddressing addressing = new(story.Sources);
+    private DateOnly? deliveredPublication;
 
     public async Task<Uri> RegisterAsync(CancellationToken cancellation)
     {
@@ -65,6 +68,48 @@ internal sealed class DiscordBot(
             // Älä kirjaa vuorovaikutustunnuksia, avaimia tai kysymystekstiä.
             Console.Error.WriteLine($"Discord-komennon käsittely epäonnistui ({error.GetType().Name}).");
         }
+    }
+
+    public async Task RunDailyPublicationsAsync(CancellationToken cancellation)
+    {
+        try
+        {
+            while (!cancellation.IsCancellationRequested)
+            {
+                try { await PublishDailyClueAsync(DateTimeOffset.UtcNow, cancellation); }
+                catch (Exception error) when (!cancellation.IsCancellationRequested &&
+                    error is HttpRequestException or IOException or UnauthorizedAccessException or OperationCanceledException)
+                {
+                    Console.Error.WriteLine($"Päivän luukun julkaisu epäonnistui ({error.GetType().Name}). Yritetään uudelleen.");
+                }
+
+                long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                await Task.Delay(TimeSpan.FromMilliseconds(60_000 - now % 60_000), cancellation);
+            }
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { }
+    }
+
+    internal async Task PublishDailyClueAsync(DateTimeOffset now, CancellationToken cancellation)
+    {
+        if (calendar.PublicationDate(now) is not { } date || journal.WasPublished(date.Day)) return;
+
+        if (deliveredPublication != date)
+        {
+            string nonceKey = FormattableString.Invariant($"{channelId}:{date:yyyyMMdd}");
+            string nonce = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(nonceKey)).AsSpan(0, 12));
+            await SendAsync(HttpMethod.Post, $"channels/{channelId}/messages", new
+            {
+                content = story.OpenDoor(date.Day, date.Day),
+                nonce,
+                enforce_nonce = true,
+                allowed_mentions = new { parse = Array.Empty<string>() }
+            }, cancellation, authenticate: true);
+            deliveredPublication = date;
+        }
+
+        journal.RecordPublication(date.Day);
+        Console.WriteLine($"Luukku {date.Day} julkaistiin pelikanavalle.");
     }
 
     private async Task HandleCommandAsync(JsonElement interaction, CancellationToken cancellation)
@@ -126,7 +171,10 @@ internal sealed class DiscordBot(
 
     private async Task AnswerQuestionAsync(string callback, JsonElement interaction, string question, string? sourceId, int day, CancellationToken cancellation)
     {
-        string questionHeader = "**Kysymys:** " + PlainDiscordText(question) + "\n\n";
+        string questionHeader = $"**Kysymys:** {PlainDiscordText(question)}\n";
+        if (sourceId is not null)
+            questionHeader += $"**Lähde:** {PlainDiscordText(sourceNames[sourceId])}\n";
+        questionHeader += "\n";
 
         if (day == 0)
         {
@@ -134,9 +182,43 @@ internal sealed class DiscordBot(
             return;
         }
 
+        if (!interaction.TryGetProperty("member", out var member) || !member.TryGetProperty("user", out var user) ||
+            !user.TryGetProperty("id", out var id) || id.GetString() is not { Length: > 0 } userId)
+        {
+            await ReplyAsync(callback, questionHeader + "Pelaajaa ei voitu tunnistaa. Yritä kysyä uudelleen.", cancellation, ephemeral: true);
+            return;
+        }
+
+        string interactionId = interaction.GetProperty("id").GetString()!;
+        string playerKey = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{guildId}:{userId}")));
+        switch (journal.ReserveQuestion(playerKey, interactionId))
+        {
+            case QuestionReservation.Duplicate:
+                return;
+            case QuestionReservation.LimitReached:
+                await ReplyAsync(callback, questionHeader + $"Olet saanut nykyisellä kiintiöllä jo {InvestigationJournal.QuestionLimit} vastausta. Uusi kiintiö aukeaa klo {Calendar.QuestionResetHour}.00 Suomen aikaa. Voit edelleen lukea luukut ja osallistua yhteiseen tutkintaan.",
+                    cancellation, ephemeral: true);
+                return;
+            case QuestionReservation.InvalidInteraction:
+                await ReplyAsync(callback, questionHeader + "Kysymyksen lähetysaikaa ei voitu tunnistaa. Yritä kysyä uudelleen.", cancellation, ephemeral: true);
+                return;
+            case QuestionReservation.InProgress:
+                await ReplyAsync(callback, questionHeader + "Odota, että botti vastaa aiempiin kysymyksiisi, ja kokeile sitten uudelleen.",
+                    cancellation, ephemeral: true);
+                return;
+        }
+
+        bool delivered = false;
+        try { delivered = await AnswerReservedQuestionAsync(callback, interaction, question, questionHeader, sourceId, day, cancellation); }
+        finally { journal.FinishQuestion(interactionId, delivered); }
+    }
+
+    private async Task<bool> AnswerReservedQuestionAsync(string callback, JsonElement interaction, string question, string questionHeader,
+        string? sourceId, int day, CancellationToken cancellation)
+    {
         var discoveries = journal.Snapshot();
         var known = discoveries.Where(entry => entry.FactId is null).Select(entry => entry.Id).ToHashSet(StringComparer.Ordinal);
-        var knownFactIds = discoveries.Where(entry => entry.FactId is not null).Select(entry => entry.FactId!)
+        var knownFactIds = discoveries.Where(entry => entry.FactId is not null).Select(entry => entry.Excerpt ? entry.Id : entry.FactId!)
             .Concat((story.Evidence ?? []).SelectMany(section => section.Facts).Where(fact => fact.From.Any(known.Contains)).Select(fact => fact.Id))
             .ToHashSet(StringComparer.Ordinal);
         var clues = story.AvailableClues(sourceId, day, question, known).ToList();
@@ -147,15 +229,26 @@ internal sealed class DiscordBot(
             string id = clue.DiscoveryId;
             if (availableFacts.ContainsKey(id) || !partial.Contains(id) || (sourceId is not null && clue.Source != sourceId)) continue;
 
-            var foundIds = partial[id].Select(entry => entry.FactId).ToHashSet(StringComparer.Ordinal);
-            var foundFacts = story.FactsFor(clue).Where(fact => foundIds.Contains(fact.Id)).ToArray();
-            if (foundFacts.Length == 0) continue;
-            availableFacts.Add(id, foundFacts);
+            var authored = story.FactsFor(clue);
+            var foundIds = partial[id].Where(entry => !entry.Excerpt).Select(entry => entry.FactId).ToHashSet(StringComparer.Ordinal);
+            var foundFacts = authored.Where(fact => foundIds.Contains(fact.Id)).ToList();
+            foreach (var excerpt in partial[id].Where(entry => entry.Excerpt && !foundIds.Contains(entry.FactId)))
+            {
+                var original = authored.FirstOrDefault(fact => fact.Id == excerpt.FactId);
+                string? originalText = original?.Text ?? (authored.Length == 0 && excerpt.FactId == id ? clue.Text : null);
+                if (originalText?.Contains(excerpt.Text, StringComparison.Ordinal) == true)
+                    foundFacts.Add(new EvidenceFact(excerpt.Id, excerpt.Text, [id], original?.Kind ?? "havainto", original?.When));
+            }
+            if (foundFacts.Count == 0) continue;
+            availableFacts.Add(id, [.. foundFacts]);
             clues.Add(clue with { Id = id, Topic = string.Join(" ", foundFacts.Select(fact => fact.Text)), Text = "" });
         }
         var selectedSource = sourceId is null ? null : story.Sources.Single(source => source.Id == sourceId);
         string? questionType = selectedSource is { Voice: not null } ? BasicInterview.Identify(question, selectedSource) : null;
         var direct = questionType is null ? null : clues.SingleOrDefault(clue => clue.BasicQuestion == questionType);
+        var exact = clues.Select(clue => (Clue: clue, Facts: availableFacts[clue.DiscoveryId]))
+            .Where(item => item.Facts.Length == 1 && !Regex.IsMatch(item.Facts[0].Text.TrimEnd(), @"[.!?]\s+\p{L}") &&
+                IsAuthoredQuestion(question, item.Clue, story.Sources.Single(source => source.Id == item.Clue.Source))).Take(2).ToArray();
         bool greetingOnly = selectedSource is { Voice: not null } && IsGreeting(question, selectedSource);
         Source[] everydaySources = (greetingOnly, selectedSource) switch
         {
@@ -167,34 +260,43 @@ internal sealed class DiscordBot(
             ? "En löytänyt tähän vastausta tutkinta-aineistosta. Kokeile nimetä henkilö, paikka tai esine."
             : !string.IsNullOrWhiteSpace(selectedSource?.Voice)
                 ? "*Kuulustelusta ei saatu tarkempaa tietoa.*"
-                : $"**{sourceNames[sourceId]}**\nTällä lähteellä ei ole kysymykseen vastausta. Kokeile samaa kysymystä jättämällä `lähde` tyhjäksi, niin etsin muualtakin.";
+                : "Tällä lähteellä ei ole kysymykseen vastausta. Kokeile samaa kysymystä jättämällä `lähde` tyhjäksi, niin etsin muualtakin.";
         if (clues.Count == 0 && !greetingOnly && everydaySources.Length == 0)
         {
             await ReplyAsync(callback, questionHeader + noAnswer, cancellation);
-            return;
+            return false;
         }
         if (!questionSlots.Wait(0))
         {
             await ReplyAsync(callback, questionHeader + "Kirjaamo käsittelee parhaillaan muita kysymyksiä. Kokeile hetken päästä uudelleen.", cancellation, ephemeral: true);
-            return;
+            return false;
         }
 
         try
         {
             await SendAsync(HttpMethod.Post, callback, new { type = 5 }, cancellation);
             string answer;
+            bool answered = false;
             try
             {
                 using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
                 deadline.CancelAfter(TimeSpan.FromSeconds(45));
                 string? addressedCharacter = selectedSource?.Voice is not null ? selectedSource.Name : null;
                 Clue[] matched = [];
+                ReplyFact[] excerpts = [];
                 StoryCompletion? completion = null;
                 if (!greetingOnly)
                 {
-                    matched = story.WithoutRepeatedFacts(await matcher.FindCluesAsync(question, clues.ToArray(), sourceNames, deadline.Token,
-                        addressedCharacter, availableFacts), availableFacts);
+                    var selection = await matcher.FindCluesAsync(question, clues.ToArray(), sourceNames, deadline.Token, addressedCharacter, availableFacts);
+                    matched = story.WithoutRepeatedFacts(selection.Clues, availableFacts);
+                    excerpts = selection.Excerpts;
                     if (matched.Length == 0 && direct is not null) matched = [direct];
+                    if (exact is [var authorized])
+                    {
+                        if (matched.Length == 0) matched = [authorized.Clue];
+                        if (matched.Contains(authorized.Clue) && !excerpts.Any(item => item.Clue == authorized.Clue))
+                            excerpts = [.. excerpts, new ReplyFact(authorized.Clue, authorized.Facts[0], knownFactIds.Contains(authorized.Facts[0].Id))];
+                    }
 
                     var eligibleClues = selectedSource is null ? matched.AsEnumerable() : clues;
                     completion = await CompleteStoryDetailAsync(question, eligibleClues, availableFacts, deadline.Token);
@@ -203,8 +305,9 @@ internal sealed class DiscordBot(
                         var expanded = await FindParaphrasedCluesAsync(question, sourceId, day, known, clues, availableFacts, deadline.Token);
                         if (expanded.Length > 0)
                         {
-                            matched = story.WithoutRepeatedFacts(await matcher.FindCluesAsync(question, expanded, sourceNames, deadline.Token,
-                                addressedCharacter, availableFacts), availableFacts);
+                            selection = await matcher.FindCluesAsync(question, expanded, sourceNames, deadline.Token, addressedCharacter, availableFacts);
+                            matched = story.WithoutRepeatedFacts(selection.Clues, availableFacts);
+                            excerpts = selection.Excerpts;
                             completion = await CompleteStoryDetailAsync(question, expanded, availableFacts, deadline.Token);
                         }
                     }
@@ -212,7 +315,7 @@ internal sealed class DiscordBot(
                         matched = [extra.Candidate.Clue, .. matched.Take(1)];
                 }
                 var parts = matched.Length == 0 && !greetingOnly ? [] :
-                    await ComposeAnswerAsync(question, selectedSource, matched, availableFacts, knownFactIds, known, completion, deadline.Token);
+                    await ComposeAnswerAsync(question, selectedSource, matched, availableFacts, knownFactIds, known, completion, excerpts, deadline.Token);
                 if (parts.Length == 0 && everydaySources.Length > 0)
                     parts = await AnswerEverydayQuestionAsync(question, everydaySources, deadline.Token);
                 else if (parts.Any(part => part.Partial) && everydaySources.Length > 0)
@@ -230,8 +333,9 @@ internal sealed class DiscordBot(
                 }
                 cancellation.ThrowIfCancellationRequested();
                 if (parts.Length == 0 && matched.Length > 0)
-                    Console.WriteLine("Vihje löytyi, mutta siitä ei saatu kysymykseen tuettua vastausta.");
-                answer = parts.Length == 0 ? noAnswer : RecordAnswer(parts, DiscordMessageLimit - questionHeader.Length);
+                    Console.WriteLine("Haussa löytyi aiheeseen liittyvä vihje ilman kysymykseen vastaavaa tietoa.");
+                answer = parts.Length == 0 ? noAnswer : RecordAnswer(parts, sourceId, DiscordMessageLimit - questionHeader.Length);
+                answered = parts.Length > 0;
             }
             catch (Exception error) when (!cancellation.IsCancellationRequested)
             {
@@ -245,6 +349,7 @@ internal sealed class DiscordBot(
             {
                 content = questionHeader + answer, allowed_mentions = new { parse = Array.Empty<string>() }
             }, cancellation);
+            return answered;
         }
         finally { questionSlots.Release(); }
     }
@@ -357,22 +462,22 @@ internal sealed class DiscordBot(
 
     private async Task<AnswerPart[]> ComposeAnswerAsync(string question, Source? selectedSource, Clue[] matched,
         IReadOnlyDictionary<string, EvidenceFact[]> availableFacts, IReadOnlySet<string> knownFacts, IReadOnlySet<string> knownClues,
-        StoryCompletion? completion,
+        StoryCompletion? completion, ReplyFact[] excerpts,
         CancellationToken cancellation)
     {
         if (selectedSource is not null)
             return await ComposeSourceAsync(question, selectedSource, matched.Where(clue => clue.Source == selectedSource.Id).ToArray(),
-                availableFacts, knownFacts, knownClues, completion, cancellation);
+                availableFacts, knownFacts, knownClues, completion, excerpts, cancellation);
 
         var parts = await Task.WhenAll(matched.GroupBy(clue => clue.Source).Select(group =>
             ComposeSourceAsync(question, story.Sources.Single(source => source.Id == group.Key), group.ToArray(),
-                availableFacts, knownFacts, knownClues, completion, cancellation)));
+                availableFacts, knownFacts, knownClues, completion, excerpts, cancellation)));
         return parts.SelectMany(group => group).ToArray();
     }
 
     private async Task<AnswerPart[]> ComposeSourceAsync(string question, Source source, Clue[] clues,
         IReadOnlyDictionary<string, EvidenceFact[]> availableFacts, IReadOnlySet<string> knownFacts, IReadOnlySet<string> knownClues,
-        StoryCompletion? completion,
+        StoryCompletion? completion, ReplyFact[] excerpts,
         CancellationToken cancellation)
     {
         var facts = clues.SelectMany(clue =>
@@ -395,20 +500,21 @@ internal sealed class DiscordBot(
             detailAnchor = new ReplyFact(extra.Candidate.Clue, extra.Candidate.Anchor, knownFacts.Contains(extra.Candidate.Anchor.Id));
         }
 
-        var reply = await WriteAnswerAsync(question, source, facts, greetingOnly: clues.Length == 0, cancellation);
+        var directExcerpts = excerpts.Where(item => clues.Contains(item.Clue)).ToArray();
+        var reply = await WriteAnswerAsync(question, source, facts, greetingOnly: clues.Length == 0, cancellation, directExcerpts);
         if (reply is null) return [];
-        var revealed = reply.Revealed.Where(item => !item.Invented).ToList();
-        if (detailAnchor is not null && reply.Revealed.Any(item => item.Invented) && !revealed.Contains(detailAnchor))
+        var revealed = reply.Revealed.Where(item => !item.Invented && item.Fact?.Id.StartsWith("excerpt:", StringComparison.Ordinal) != true).ToList();
+        if (detailAnchor is not null && (reply.Support ?? reply.Revealed).Any(item => item.Invented) && !revealed.Contains(detailAnchor))
             revealed.Add(detailAnchor);
         return [new AnswerPart(source.Id, reply.Text, revealed.Select(SaveFact).ToArray(), reply.Partial)];
     }
 
     private async Task<CharacterReply?> WriteAnswerAsync(string question, Source source, ReplyFact[] facts,
-        bool greetingOnly, CancellationToken cancellation)
+        bool greetingOnly, CancellationToken cancellation, ReplyFact[]? excerpts = null)
     {
         bool character = !string.IsNullOrWhiteSpace(source.Voice);
         var avoid = character ? journal.RecentReplies(source.Id).ToList() : [];
-        ReplyFact[] supported = [];
+        ReplyFact[] shownInReply = [];
         bool partial = false;
         try
         {
@@ -418,7 +524,7 @@ internal sealed class DiscordBot(
             {
                 var reply = await matcher.WriteReplyAsync(question, source, facts, avoid, deadline.Token, greetingOnly);
                 if (reply is null) break;
-                supported = reply.Revealed;
+                shownInReply = reply.Revealed;
                 partial = reply.Partial;
                 if (reply.Text.Length == 0) break;
                 string text = PlainDiscordText(reply.Text);
@@ -433,8 +539,8 @@ internal sealed class DiscordBot(
         }
 
         if (greetingOnly || facts.Length == 0) return null;
-        if (supported.Length == 0)
-            supported = facts.Where(item => item.Invented).ToArray();
+        var supported = facts.Where(item => item.Invented).Concat(excerpts ?? []).Concat(shownInReply)
+            .DistinctBy(item => (item.Clue.DiscoveryId, item.Fact?.Id)).ToArray();
 
         if (supported.Length == 0)
         {
@@ -454,7 +560,7 @@ internal sealed class DiscordBot(
         var shown = new List<ReplyFact>();
         foreach (var item in supported)
         {
-            string text = PlainDiscordText(item.Fact?.Text ?? item.Clue.Text);
+            string text = PlainDiscordText(item.Text);
             if (text.Length == 0 || fallback.Length + 1 + text.Length > 1000) continue;
             fallback += "\n" + text;
             shown.Add(item);
@@ -464,11 +570,12 @@ internal sealed class DiscordBot(
         return new CharacterReply(fallback, [.. shown], partial);
     }
 
-    private string RecordAnswer(AnswerPart[] parts, int availableLength)
+    private string RecordAnswer(AnswerPart[] parts, string? displayedSource, int availableLength)
     {
+        string Heading(string sourceId) => sourceId == displayedSource ? "" : $"**{PlainDiscordText(sourceNames[sourceId])}**\n";
         string answer = string.Join("\n\n", parts.GroupBy(part => part.Source).Select(group =>
-            $"**{sourceNames[group.Key]}**\n" + string.Join("\n\n", group.Select(part => part.Text))));
-        string first = $"**{sourceNames[parts[0].Source]}**\n{parts[0].Text}";
+            Heading(group.Key) + string.Join("\n\n", group.Select(part => part.Text))));
+        string first = Heading(parts[0].Source) + parts[0].Text;
         if (answer.Length > availableLength)
         {
             parts = [parts[0]];
@@ -487,6 +594,13 @@ internal sealed class DiscordBot(
 
     private static string PlainDiscordText(string text) => Regex.Replace(text.ReplaceLineEndings(" "), @"[\\`*_~|<>\[\]]", @"\$0");
 
+    private static bool IsAuthoredQuestion(string question, Clue clue, Source source)
+    {
+        string text = BasicInterview.WithoutAddress(question, source);
+        return Regex.Matches(clue.Topic, @"(?:^|(?<=[.!?])\s+)([^?]+)\?")
+            .Any(match => string.Equals(BasicInterview.WithoutAddress(match.Groups[1].Value.Trim(), source), text, StringComparison.OrdinalIgnoreCase));
+    }
+
     private static bool IsGreeting(string question, Source source)
     {
         string firstName = source.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries)[0];
@@ -498,9 +612,18 @@ internal sealed class DiscordBot(
 
     private Discovery SaveClue(Clue clue) => new(clue.DiscoveryId, $"**{sourceNames[clue.Source]}**\n{clue.Text}");
 
-    private Discovery SaveFact(ReplyFact item) => item.Fact is not { } fact
-        ? SaveClue(item.Clue)
-        : new($"fact:{fact.Id}:{item.Clue.DiscoveryId}", $"**{sourceNames[item.Clue.Source]}**\n{fact.Text}", fact.Id, item.Clue.DiscoveryId);
+    private Discovery SaveFact(ReplyFact item)
+    {
+        string clueId = item.Clue.DiscoveryId;
+        if (item.Excerpt is { } excerpt)
+        {
+            string factId = item.Fact?.Id ?? clueId;
+            string hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(excerpt)));
+            return new($"excerpt:{hash}:{factId}:{clueId}", excerpt, factId, clueId, Excerpt: true);
+        }
+        return item.Fact is not { } fact ? SaveClue(item.Clue)
+            : new($"fact:{fact.Id}:{clueId}", $"**{sourceNames[item.Clue.Source]}**\n{fact.Text}", fact.Id, clueId);
+    }
 
     private Task<JsonElement> ReplyAsync(string callback, string text, CancellationToken cancellation, bool ephemeral = false) =>
         SendAsync(HttpMethod.Post, callback, new { type = 4, data = Message(text, ephemeral) }, cancellation);

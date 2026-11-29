@@ -98,7 +98,7 @@ internal sealed record Story(string Title, string Intro, Source[] Sources, Door[
     public string Introduction => $"**{Title}**\n{Intro}\n\n" +
         string.Join('\n', Sources.Select(source => $"- **{source.Name}** · {source.Description}")) +
         "\n\n`/mysteeri luukku` näyttää päivän aineiston. Kysy omin sanoin komennolla `/mysteeri kysy`. Voit halutessasi valita hahmon tai paikan. " +
-        "Tarkalla kysymyksellä voit löytää vihjeen etuajassa. Pitäkää itse kirjaa löydöistänne.";
+        $"Tarkalla kysymyksellä voit löytää vihjeen etuajassa. Jokaisella pelaajalla on {InvestigationJournal.QuestionLimit} onnistunutta kysymystä päivässä. Kiintiö vaihtuu klo {Calendar.QuestionResetHour}.00 Suomen aikaa. Pitäkää itse kirjaa löydöistänne.";
 
     public string OpenDoor(int requestedDay, int openThrough)
     {
@@ -133,7 +133,19 @@ internal sealed record Story(string Title, string Intro, Source[] Sources, Door[
 
 internal sealed class Calendar(int year, int? previewDay)
 {
+    internal const int QuestionResetHour = 5;
     private static readonly TimeZoneInfo Helsinki = TimeZoneInfo.FindSystemTimeZoneById("Europe/Helsinki");
+
+    internal static DateOnly QuestionQuotaDate(DateTimeOffset now) =>
+        DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(now, Helsinki).DateTime.AddHours(-QuestionResetHour));
+
+    public DateOnly? PublicationDate(DateTimeOffset now)
+    {
+        if (previewDay.HasValue) return null;
+        var local = TimeZoneInfo.ConvertTime(now, Helsinki);
+        return local.Year == year && local.Month == 12 && local.Day <= 24 && local.Hour >= 19
+            ? DateOnly.FromDateTime(local.DateTime) : null;
+    }
 
     public int OpenThrough(DateTimeOffset now)
     {

@@ -8,24 +8,29 @@ internal sealed class DiscordGateway(string token, Uri gatewayUrl, Func<JsonElem
     private string? sessionId;
     private Uri? resumeUrl;
     private int sequence = -1;
+    private readonly HashSet<Task> interactions = [];
 
     public async Task RunAsync(CancellationToken stopping)
     {
         int retrySeconds = 5;
-        while (!stopping.IsCancellationRequested)
+        try
         {
-            var connectedAt = DateTimeOffset.UtcNow;
-            try { await ConnectAsync(stopping); }
-            catch (Exception error) when (error is WebSocketException or HttpRequestException or OperationCanceledException or IOException)
+            while (!stopping.IsCancellationRequested)
             {
-                if (!stopping.IsCancellationRequested) Console.Error.WriteLine("Discord-yhteys katkesi. Yhdistetään uudelleen.");
-            }
-            if (stopping.IsCancellationRequested) break;
+                var connectedAt = DateTimeOffset.UtcNow;
+                try { await ConnectAsync(stopping); }
+                catch (Exception error) when (error is WebSocketException or HttpRequestException or OperationCanceledException or IOException)
+                {
+                    if (!stopping.IsCancellationRequested) Console.Error.WriteLine("Discord-yhteys katkesi. Yhdistetään uudelleen.");
+                }
+                if (stopping.IsCancellationRequested) break;
 
-            if (DateTimeOffset.UtcNow - connectedAt > TimeSpan.FromMinutes(1)) retrySeconds = 5;
-            await Task.Delay(TimeSpan.FromSeconds(retrySeconds), stopping);
-            retrySeconds = Math.Min(60, retrySeconds * 2);
+                if (DateTimeOffset.UtcNow - connectedAt > TimeSpan.FromMinutes(1)) retrySeconds = 5;
+                await Task.Delay(TimeSpan.FromSeconds(retrySeconds), stopping);
+                retrySeconds = Math.Min(60, retrySeconds * 2);
+            }
         }
+        finally { await Task.WhenAll(interactions); }
     }
 
     private async Task ConnectAsync(CancellationToken stopping)
@@ -83,7 +88,8 @@ internal sealed class DiscordGateway(string token, Uri gatewayUrl, Func<JsonElem
                                 break;
                             case "INTERACTION_CREATE":
                                 // Komennon verkkopyynnöt eivät pysäytä Gatewayn vastaanottoa.
-                                _ = onInteraction(data, stopping);
+                                interactions.RemoveWhere(task => task.IsCompletedSuccessfully);
+                                interactions.Add(onInteraction(data, stopping));
                                 break;
                         }
                         break;

@@ -17,13 +17,15 @@ internal static class BasicInterview
 
     public static bool IsSupported(string topic) => Questions.Any(entry => entry.Topic == topic);
 
-    public static string? Identify(string question, Source source)
+    public static string? Identify(string question, Source source) =>
+        Questions.FirstOrDefault(entry => entry.Pattern.IsMatch(WithoutAddress(question, source))).Topic;
+
+    public static string WithoutAddress(string question, Source source)
     {
         string name = $"(?:{Regex.Escape(source.Name)}|{Regex.Escape(source.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries)[0])})";
         string text = Regex.Replace(question, $@"^(?:{CharacterAddressing.GreetingWords}[,\s]+)?{name}(?:[:,\s]+)", "", Options);
         text = Regex.Replace(text, $@",\s*{name}[.!?]*$", "", Options).Trim().TrimEnd('.', '!', '?').TrimEnd();
-        text = Regex.Replace(text, @"\s+", " ");
-        return Questions.FirstOrDefault(entry => entry.Pattern.IsMatch(text)).Topic;
+        return Regex.Replace(text, @"\s+", " ");
     }
 
     private static (string, Regex) Rule(string topic, string pattern) => (topic, new Regex($"^(?:{pattern})$", Options));

@@ -37,7 +37,13 @@ try
     discordHttp.DefaultRequestHeaders.UserAgent.ParseAdd("DiscordBot (https://localhost/jouluarvoitus, 1.0)");
     var bot = new DiscordBot(discordHttp, token, guildId, channelId, story, new Calendar(year, previewDay), matcher, journal);
     var gatewayUri = await bot.RegisterAsync(stopping.Token);
-    await new DiscordGateway(token, gatewayUri, bot.HandleAsync).RunAsync(stopping.Token);
+    var publications = previewDay.HasValue ? Task.CompletedTask : bot.RunDailyPublicationsAsync(stopping.Token);
+    try { await new DiscordGateway(token, gatewayUri, bot.HandleAsync).RunAsync(stopping.Token); }
+    finally
+    {
+        stopping.Cancel();
+        await publications;
+    }
     return 0;
 }
 catch (OperationCanceledException) when (stopping.IsCancellationRequested) { return 0; }
@@ -65,10 +71,10 @@ static async Task<int> CheckOpenAiAsync(QuestionMatcher matcher)
     var expected = new Clue("testi", "Minkä värinen huivi on?", "Huivi on sininen.");
     try
     {
-        var matches = await matcher.FindCluesAsync("Minkä värinen huivi on?",
+        var selection = await matcher.FindCluesAsync("Minkä värinen huivi on?",
             [expected, new Clue("testi", "Missä lapaset ovat?", "Lapaset ovat laatikossa.")],
             new Dictionary<string, string> { ["testi"] = "Testi" }, CancellationToken.None);
-        if (matches is [var match] && match == expected)
+        if (selection.Clues is [var match] && match == expected)
         {
             Console.WriteLine("OpenAI-yhteys ja kysymyksen luokittelu toimivat.");
             return 0;

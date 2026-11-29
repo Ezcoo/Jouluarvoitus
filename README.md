@@ -1,6 +1,6 @@
 # Korvatunturin mysteeri – kadonneen joulureen arvoitus
 
-C#- ja .NET 10 -Discord-botti yhden pelikanavan joulukalenterimysteeriin. Joulureki JR-01 katoaa lukitusta säilytyshallista, ja ainoaksi vaatimukseksi jää nimettömän viestin pyyntö lukea liite 4. Tarinassa on 24 luukkua, kuusi kuulusteltavaa hahmoa, kaksi tutkittavaa aluetta ja todistearkisto. Pelaajat voivat verrata lausuntoja, jakaa havaintoja ja esittää yhteisen ratkaisun pelikanavalla. Ratkaisun voi päätellä ennen aattoa.
+C#- ja .NET 10 -Discord-botti yhden pelikanavan joulukalenterimysteeriin. Joulupukin pääreki JR-01 katoaa lukitusta säilytyshallista. Hallin sivupaikoilla on useita käyttövalmiita vararekiä. Paikalle jätetty nimetön viesti pyytää lukemaan liitteen 4. Tarinassa on 24 luukkua, kuusi kuulusteltavaa hahmoa, kaksi tutkittavaa aluetta ja todistearkisto. Pelaajat voivat verrata lausuntoja, jakaa havaintoja ja esittää yhteisen ratkaisun pelikanavalla. Ratkaisun voi päätellä ennen aattoa.
 
 | Komento | Mitä se tekee |
 | --- | --- |
@@ -8,7 +8,7 @@ C#- ja .NET 10 -Discord-botti yhden pelikanavan joulukalenterimysteeriin. Joulur
 | `/mysteeri luukku` | Näyttää tuoreimman avatun luukun. `päivä`-kentällä voi lukea aiemman luukun. |
 | `/mysteeri kysy` | Puhuteltu tai `lähde`-kentästä valittu hahmo vastaa itse. Ilman puhuttelua tai lähdevalintaa botti hakee kaikista lähteistä. |
 
-Kysy esimerkiksi *”Mitä hallista löytyi?”* tai *”Noki, milloin huomasit reen kadonneen?”* Jälkimmäiseen vastaa Noki omien tietojensa perusteella. Hän voi kertoa, ettei tiedä asiasta. `lähde`-kentällä voi myös valita hahmon tai paikan. Jos puhuttelet useampaa hahmoa, valitse kuka heistä vastaa. Täsmällinen tutkimuspyyntö voi paljastaa vihjeen ennen sen luukkua. Botti näyttää kysymyksen vastauksensa alussa.
+Kysy esimerkiksi *”Mitä hallista löytyi?”* tai *”Noki, milloin huomasit reen kadonneen?”* Jälkimmäiseen vastaa Noki omien tietojensa perusteella. Hän voi kertoa, ettei tiedä asiasta. `lähde`-kentällä voi myös valita hahmon tai paikan. Jos puhuttelet useampaa hahmoa, valitse kuka heistä vastaa. Täsmällinen tutkimuspyyntö voi paljastaa vihjeen ennen sen luukkua. Botti näyttää kysymyksen vastauksensa alussa ja lisää **Lähde**-riville valitun lähteen tai puhutellun hahmon nimen.
 
 Jokaiselle hahmolle on määritelty perustiedot olinpaikasta, omista havainnoista, seuraavista toimista, katoamisilmoituksen saamisesta, hallin pääsystä ja siitä, miten hän voi auttaa. Kokeile esimerkiksi *”Ruuvi, pääsetkö halliin?”* tai *”Havu, miten voit auttaa?”* Tarkempaa tapahtuma-aikaa voi kysyä erikseen. Aineisto ei määrittele kaikille hahmoille tarkkaa alibia.
 
@@ -33,11 +33,13 @@ Kartassa näkyvät tilat löytyvät `/mysteeri kysy` -komennon `lähde`-kentäst
    dotnet run --configuration Release
    ```
 
-Botti rekisteröi `/mysteeri`-komennon määritetylle palvelimelle käynnistyessään. Pidä prosessi käynnissä, kun haluat botin olevan tavoitettavissa. Luukut avautuvat 1.–24. joulukuuta keskiyöllä Suomen aikaa ja pysyvät sen jälkeen luettavina. Pelaajat avaavat luukut komennolla. Botti ei lähetä päivittäistä automaattiviestiä.
+Botti rekisteröi `/mysteeri`-komennon määritetylle palvelimelle käynnistyessään. Luukut avautuvat komennolla 1.–24. joulukuuta keskiyöllä Suomen aikaa. Botti julkaisee päivän luukun pelikanavalle automaattisesti klo 19.00 Suomen aikaa. Jos botti käynnistyy julkaisuaikaa myöhemmin samana iltana, se lähettää vielä julkaisemattoman päivän luukun. Aiemmat luukut voi lukea komennolla. Esikatselutilassa (`PREVIEW_DAY`) automaattijulkaisu on pois päältä.
 
 ## Botin sisäinen tutkintamuisti
 
-Botti tallentaa paljastuneet havainnot JSON-muodossa Discord-palvelinta ja kalenterivuotta kohti. Hahmon vastauksesta tallentuvat vain ne yksittäiset havainnot, jotka hän kertoi. Merkintään tallennetaan havainnon tunniste ja sen paljastaneen vihjeen tunniste sekä havainnon teksti. Kysymystekstejä tai pelaajatunnisteita ei tallenneta. Aiempi havainto voi auttaa jatkokysymyksessä avaamatta saman vihjeen muita tietoja. Luukkujen avautumisajat määräytyvät päivämäärän perusteella.
+Botti tallentaa paljastuneet havainnot JSON-muodossa Discord-palvelinta ja kalenterivuotta kohti. Hahmon vastauksesta tallentuvat vain ne yksittäiset havainnot, jotka hän kertoi. Merkintään tallennetaan havainnon tunniste ja sen paljastaneen vihjeen tunniste sekä havainnon teksti. Aiempi havainto voi auttaa jatkokysymyksessä avaamatta saman vihjeen muita tietoja. Luukkujen avautumisajat määräytyvät päivämäärän perusteella.
+
+Jokaisella pelaajalla on kymmenen onnistunutta `/mysteeri kysy` -vastausta päivässä. Uusi kiintiö alkaa klo 5.00 Helsingin aikaa. Esimerkiksi klo 4.59 lähetetty kysymys kuuluu vielä edelliseen kiintiöön, vaikka botti vastaisi vasta viiden jälkeen. Kiintiö kuluu, kun Discord vastaanottaa varsinaisen vastauksen. Käytetyt kysymykset tallentuvat tiedostoon `investigation-<palvelintunnus>-<vuosi>.questions.json` pelaajatunnisteen tiivisteellä ja onnistuneen komennon tunnisteella. Kysymystekstejä ei tallenneta. Automaattisesti julkaistut päivät tallentuvat vastaavasti `.published.json`-tiedostoon. Esikatselulla on erillinen kysymyskiintiö.
 
 Tallennustiedosto on oletuksena `data/investigation-<palvelintunnus>-<vuosi>.json` botin työkansiossa. Käynnistä botti samasta työkansiosta tai aseta `MYSTERY_DATA_DIR` käyttämään pysyvän kansion absoluuttista polkua. Jos botti ajetaan kontissa, liitä tallennuskansio pysyvään taltioon. Varmuuskopioi JSON-tiedosto siirtäessäsi botin toiselle koneelle. Kun `PREVIEW_DAY` on käytössä, löydöt tallentuvat erilliseen `-preview.json`-tiedostoon.
 
@@ -47,7 +49,7 @@ Ensimmäinen keksitty yksityiskohta tallentuu lähteen ja aiheen mukaan `investi
 
 Botti voi täydentää tarinassa jo tunnetun tapahtuman tai esineen yksityiskohtaa. Kysy esimerkiksi *”Kaneli, mistä käsin osallistuit etäkokoukseen?”* Osallistumispaikka syntyy kysyttäessä ja tallentuu jatkokysymyksiä varten. Itse osallistuminen, tapahtuman kulku ja vihjeiden paljastusehdot määräytyvät tarinan perusteella.
 
-Jos kysymyksen alkuperäinen muoto ei löydä vihjettä, botti voi tarkistaa vastaavan sanamuodon. Hakuehdossa vaadittu numeerinen termi, kuten huonetunnus, tarkistetaan aina pelaajan omasta kysymyksestä. Jos tiedosta ei saada kelvollista hahmorepliikkiä, botti voi näyttää kysymykseen sopivan tiedon lähteen aineistosta.
+Jos kysymyksen alkuperäinen muoto ei löydä vihjettä, botti voi tarkistaa vastaavan sanamuodon. Hakuehdossa vaadittu numeerinen termi, kuten huonetunnus, tarkistetaan aina pelaajan omasta kysymyksestä. Jos hahmorepliikin muodostus epäonnistuu, botti voi käyttää jo vihjehaussa poimittua ja aineistoon verrattua suoraa lainausta. Jos vain osa havainnosta näytetään, tallennus avaa jatkokysymyksille vain näytetyn katkelman.
 
 ## Kokeilu ja tarinan muokkaus
 
