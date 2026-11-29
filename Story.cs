@@ -66,7 +66,7 @@ internal sealed record Story(string Title, string Intro, Source[] Sources, Door[
         {
             var details = clue.Details!;
             if (details.Any(rule => rule is null || string.IsNullOrWhiteSpace(rule.Id) || rule.Id.Contains(':') ||
-                !EverydayDetails.IsTopic(rule.Topic) || string.IsNullOrWhiteSpace(rule.Guidance) ||
+                !EverydayDetails.IsEventTopic(rule.Topic) || string.IsNullOrWhiteSpace(rule.Guidance) ||
                 string.IsNullOrWhiteSpace(rule.Template) || !rule.Template.Contains("{0}", StringComparison.Ordinal) ||
                 string.IsNullOrWhiteSpace(rule.Pattern) || string.IsNullOrWhiteSpace(rule.AnchorFact) ||
                 !evidenceById.TryGetValue(rule.AnchorFact, out var fact) || !fact.From.Contains(clue.DiscoveryId)) ||
@@ -111,18 +111,21 @@ internal sealed record Story(string Title, string Intro, Source[] Sources, Door[
         return $"**Luukku {door.Day} · {door.Title}**\n{text}";
     }
 
-    public Clue[] AvailableClues(string? sourceId, int openThrough, string question, IReadOnlySet<string>? known = null)
+    public Clue[] AvailableClues(string? sourceId, int openThrough, string question, IReadOnlySet<string>? known = null,
+        string? paraphrase = null)
     {
         if (openThrough < 1) return [];
         string normalizedQuestion = Normalize(question);
+        string? alternative = paraphrase is null ? null : Normalize(paraphrase);
         return Doors.SelectMany(door => door.Clues.Where(clue => (sourceId is null || clue.Source == sourceId) &&
             ((door.Day <= openThrough && !clue.RequiresSearch) || known?.Contains(clue.DiscoveryId) == true ||
-                MatchesNormalizedQuestion(clue, normalizedQuestion))))
+                MatchesNormalizedQuestion(clue, normalizedQuestion, alternative))))
             .ToArray();
     }
 
-    private static bool MatchesNormalizedQuestion(Clue clue, string question) =>
-        clue.SearchTerms?.All(group => group.Any(term => question.Contains(Normalize(term), StringComparison.Ordinal))) == true;
+    private static bool MatchesNormalizedQuestion(Clue clue, string question, string? paraphrase) =>
+        clue.SearchTerms?.All(group => group.Any(term => question.Contains(Normalize(term), StringComparison.Ordinal) ||
+            (paraphrase is not null && !term.Any(char.IsDigit) && paraphrase.Contains(Normalize(term), StringComparison.Ordinal)))) == true;
 
     private static string Normalize(string value) => new(value.Normalize(NormalizationForm.FormKC)
         .Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant).ToArray());

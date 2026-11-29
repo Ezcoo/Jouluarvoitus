@@ -31,11 +31,20 @@ internal static class EverydayDetails
     public static bool IsNewFact(string? fact) => fact is { Length: >= 8 and <= 200 } &&
         Regex.IsMatch(fact, @"\A\p{L}[\p{L} \-,]+\.\z") && !InvestigationOrInstruction.IsMatch(fact);
 
+    public static bool IsEventTopic(string? topic) => topic is { Length: >= 3 and <= 85 } &&
+        Regex.IsMatch(topic, @"\A\p{L}[\p{L}\p{N} -]*\z");
+
+    public static bool IsEventValue(string value) => value.Length is >= 2 and <= 85 &&
+        Regex.IsMatch(value, @"\A\p{L}[\p{L} -]*\z") && !InvestigationOrInstruction.IsMatch(value);
+
+    public static bool IsEventFact(string? fact) => fact is { Length: >= 8 and <= 200 } &&
+        Regex.IsMatch(fact, @"\A\p{L}[\p{L}\p{N} \-,]+\.\z");
+
     public static bool IsStoredDetail(EverydayDetail detail) =>
         !string.IsNullOrWhiteSpace(detail.SourceId) && !string.IsNullOrWhiteSpace(detail.TopicId) &&
         (detail.Topic is null
             ? detail.Value is { Length: > 0 and <= 55 } && Regex.IsMatch(detail.Value, @"\A\p{L}[\p{L}\p{M}]*(?:[- ]\p{L}[\p{L}\p{M}]*){0,4}\z")
-            : IsTopic(detail.Topic) && IsNewFact(detail.Value));
+            : IsEventDetail(detail) ? IsEventTopic(detail.Topic) && IsEventFact(detail.Value) : IsTopic(detail.Topic) && IsNewFact(detail.Value));
 
     public static bool HasTopic(EverydayDetail detail) => detail.Topic is not null || LegacyTopics.ContainsKey(detail.TopicId);
 

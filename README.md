@@ -47,6 +47,8 @@ Ensimmäinen keksitty yksityiskohta tallentuu lähteen ja aiheen mukaan `investi
 
 Botti voi täydentää tarinassa jo tunnetun tapahtuman tai esineen yksityiskohtaa. Kysy esimerkiksi *”Kaneli, mistä käsin osallistuit etäkokoukseen?”* Osallistumispaikka syntyy kysyttäessä ja tallentuu jatkokysymyksiä varten. Itse osallistuminen, tapahtuman kulku ja vihjeiden paljastusehdot määräytyvät tarinan perusteella.
 
+Jos kysymyksen alkuperäinen muoto ei löydä vihjettä, botti voi tarkistaa vastaavan sanamuodon. Hakuehdossa vaadittu numeerinen termi, kuten huonetunnus, tarkistetaan aina pelaajan omasta kysymyksestä. Jos tiedosta ei saada kelvollista hahmorepliikkiä, botti voi näyttää kysymykseen sopivan tiedon lähteen aineistosta.
+
 ## Kokeilu ja tarinan muokkaus
 
 - `dotnet run -- --preview` näyttää aloituksen ja ensimmäisen luukun paikallisesti ilman tunnuksia.
