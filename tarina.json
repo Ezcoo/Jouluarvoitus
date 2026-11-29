@@ -1,0 +1,497 @@
+{
+  "title": "Korvatunturin mysteeri – kadonneen joulureen arvoitus",
+  "intro": "**Korvatunturin keskusrikostutkintayksikkö**\nKello 00.05 havaittiin, että joulupukin virallinen joulureki JR-01 oli kadonnut lukitusta säilytyshallista. Ei murtojälkiä eikä hälytystä. Kaikki kahdeksan poroa ja Rudolf ovat tallella. Hallista löytyivät glögimuki ja nimetön viesti: *”Joulu ei ala ennen kuin joku lukee liitteen 4.”*\n\nSelvittäkää kuka vei reen, miten, minne ja miksi. Selvittäkää myös, mikä liite 4 on. Tutkinta on ulkoistettu teille. Määräaika on 24. joulukuuta.\n\n*Vt. johtava ylikomisario Into Piparkakku*",
+  "sources": [
+    { "id": "arkisto", "name": "Todistearkisto", "description": "Asiakirjat, lokit ja testitulokset." },
+    { "id": "ruuvi", "name": "Ruuvi Ratas", "description": "Tekninen päällikkö.", "voice": "Suorasukainen ja kuivakka. Puhut tekniikasta arkikielellä ja suhtaudut turhaan byrokratiaan lievästi sarkastisesti.", "addressForms": ["Ruuville","Ruuvilta","Ruuvi Rattaalle","Ruuvi Rattaalta"] },
+    { "id": "pihka", "name": "Pihka Pakkasvirta", "description": "Turvallisuustarkastaja.", "voice": "Tunnollinen ja harkitseva. Erotat tarkasti havainnon ja oletuksen. Kiivaassa tilanteessa vastaat tavallista lyhyemmin.", "addressForms": ["Pihkalle","Pihkalta","Pihka Pakkasvirralle","Pihka Pakkasvirralta"] },
+    { "id": "kaneli", "name": "Kaneli Korppu", "description": "Tonttujen luottamusmies.", "voice": "Räväkkä ja sanavalmis. Puhut kuin neuvottelupöydässä ja saatat naljailla, mutta et syytä ketään ilman perusteita.", "addressForms": ["Kanelille","Kanelilta","Kaneli Korpulle","Kaneli Korpulta"] },
+    { "id": "noki", "name": "Noki Nenä", "description": "Yövahti.", "voice": "Ystävällinen, hieman hermostunut ja arkinen. Pidät lauseet lyhyinä ja myönnät auliisti, jos et ole varma.", "addressForms": ["Nokille","Nokilta","Noki Nenälle","Noki Nenältä"] },
+    { "id": "havu", "name": "Havu Huurre", "description": "Varastopäällikkö.", "voice": "Niukkasanainen ja käytännöllinen. Arvostat täsmällisiä kysymyksiä. Huumorisi on lakonista.", "addressForms": ["Havulle","Havulta","Havu Huurteelle","Havu Huurteelta"] },
+    { "id": "vilho", "name": "Vilho Viiksi", "description": "Operatiivinen johtaja.", "voice": "Huoliteltu ja muodollinen, kuin antaisit lausuntoa lehdistölle. Suosit hillittyjä virkakielen ilmauksia ja hieman välttelevää sävyä.", "addressForms": ["Vilholle","Vilholta","Vilho Viikselle","Vilho Viikseltä"] },
+    { "id": "halli", "name": "Säilytyshalli", "description": "Rikospaikka, esineet sekä hallin piha." },
+    { "id":"tekniikka","name":"Tekninen osasto","description":"Järjestelmät, piirustukset ja huolto." },
+    { "id":"taukotila","name":"Tonttujen taukotila","description":"Taukotavat, keskustelut ja ilmoitustaulu." },
+    { "id":"turvallisuus","name":"Turvallisuusosasto","description":"Vuorolistat, havainnot ja raportit." },
+    { "id":"varastot","name":"Varastot","description":"Tavarat, vaunut ja kirjanpito." },
+    { "id":"porotalli","name":"Porotalli","description":"Rudolf, muut porot ja valjaat." },
+    { "id":"toimisto","name":"Johtajan toimisto","description":"Päätökset ja johdon aikataulut." },
+    { "id": "huoltosiipi", "name": "Vanha huoltosiipi", "description": "Huoltoreitit ja varastot." }
+  ],
+  "doors": [
+    {
+      "day": 1, "title": "Hätätilannetiedote ja nimetön viesti",
+      "text": "**1.12.2026 · Kiireellinen tiedote**\nKello 00.05 turvallisuushenkilöstö havaitsi, että joulupukin virallinen joulureki JR-01 oli kadonnut lukitusta säilytyshallista. Murtojälkiä ei ole, eikä valvontajärjestelmä antanut hälytystä. Kahdeksan poroa ja Rudolf ovat tallella. Rudolf kieltäytyy kommentoimasta.\n\nHalliin jäi tyhjä glögimuki ja viesti: *”Joulu ei ala ennen kuin joku lukee liitteen 4.”*\n\nJohto perustaa seitsemän työryhmää ja kaksi niitä valvovaa työryhmää. Virallisen tutkintayksikön pikkujoulukiireiden vuoksi te selvitätte, kuka vei reen, miten, minne ja miksi sekä mikä liite 4 on. Tutkinnan määräaika on 24. joulukuuta.\n\n*Into Piparkakku, vt. johtava ylikomisario*",
+      "clues": [
+        { "id": "d01-1", "source": "arkisto", "topic": "Mitä tapahtui? Milloin katoaminen huomattiin? Mitä nimetön lappu sanoi? Missä porot tai Rudolf ovat?", "text": "Noki havaitsi JR-01:n katoamisen klo 00.05 rutiinitarkastuksessa. Porot ja Rudolf ovat tallella. Viestissä lukee: ”Joulu ei ala ennen kuin joku lukee liitteen 4.”" },
+        { "id": "d01-2", "source": "arkisto", "topic": "Mistä aloitan? Mikä olisi hyvä ensimmäinen johtolanka? Mitä meidän kannattaa tehdä seuraavaksi tutkinnan alussa?", "text": "Aloittakaa glögimukista ja nimettömästä viestistä. Tarkastakaa muki säilytyshallissa ja kysykää Noki Nenältä, mitä hän huomasi rutiinitarkastuksella." },
+        { "id": "d01-3", "source": "halli", "topic": "Miltä halli näyttää? Näytä rikospaikka. Onko murtojälkiä? Mitä esineitä tai viestejä löytyi?", "text": "Reen paikka on tyhjä. Ulko-ovessa ei näy murron jälkiä. Hallista löytyi tyhjä glögimuki ja paperilappu: ”Joulu ei ala ennen kuin joku lukee liitteen 4.”" },
+        { "id": "d01-4", "source": "ruuvi", "topic": "Mikä roolisi on? Pääsetkö halliin? Mitä mieltä olet reestä?", "text": "Vastaan tekniikasta, joten kyllä, pääsen halliin ja sen järjestelmiin. Ja kyllä, olen kutsunut rekeä tekniseksi katastrofiksi. Olen kutsunut myös kahvinkeitintä sellaiseksi.", "basicQuestion": "access" },
+        { "id": "d01-5", "source": "pihka", "topic": "Millainen työsi on? Mitä turvallisuustarkastaja tekee?", "text": "Kirjaan havaitut turvallisuuspoikkeamat ja toimitan raportit johdolle. Lomakkeen K-19B puuttuminen ei ehkä teistä tunnu vakavalta, mutta sitä se on." },
+        { "id": "d01-6", "source": "kaneli", "topic": "Mikä on roolisi? Ketä edustat? Mitä liitto haluaa?", "text": "Edustan henkilöstöä. En myönnä enkä kiistä mitään ennen keskustelua liiton lakimiehen kanssa. Kolmannesta piparkakkutauosta voimme toki keskustella." },
+        { "id": "d01-7", "source": "noki", "topic": "Kuka huomasi katoamisen? Olitko silloin työvuorossa? Missä olit tai mitä teit katoamisyönä? Milloin löysit hallin tyhjänä?", "text": "Minä löysin hallin tyhjänä klo 00.05. Olin työvuorossa. Ja hereillä, ainakin suurimman osan siitä ajasta, jonka muistan.", "basicQuestion": "where" },
+        { "id": "d01-8", "source": "havu", "topic": "Mistä vastaat? Mitä tiedät varastoista ja varastokirjanpidosta?", "text": "Vastaan varastoista ja niiden luetteloista. En sanoisi, että tavarat ovat kadonneet. Sanoisin, ettei niiden sijaintitieto ole tällä hetkellä optimaalinen." },
+        { "id": "d01-9", "source": "vilho", "topic": "Mitä johto aikoo tehdä? Mikä on kantasi katoamiseen?", "text": "Tilanteessa on kyse suunnittelemattomasta poikkeamasta onnistumisen aikataulussa. Toivon, että tutkinta etenee hallitusti ja vuosittainen tulostavoite pysyy ennallaan." },
+        { "id": "d01-10", "source": "huoltosiipi", "topic": "Saavun vanhaan huoltosiipiin. Mitä paikassa näkyy yleisesti?", "text": "Vanhassa huoltosiivessä on useita varasto-ovia. Ovissa on tilatunnukset, mutta julkinen kartta ei erittele niiden käyttötarkoitusta." },
+        { "id": "basic-ruuvi-where", "source": "ruuvi", "topic": "Missä olit? Missä liikuit katoamisyönä? Mitä teit illalla?", "text": "Ruuvi vietti osan katoamisillasta teknisen osaston työtiloissa kaluston parissa.", "basicQuestion": "where" },
+        { "id": "basic-ruuvi-saw", "source": "ruuvi", "topic": "Mitä näit tai huomasit? Näitkö mitään hallissa tai katoamisen aikaan?", "text": "Ruuvi ei nähnyt itse reen siirtämistä.", "basicQuestion": "saw" },
+        { "id": "basic-ruuvi-next", "source": "ruuvi", "topic": "Mitä teit seuraavaksi? Mihin ryhdyit, kun kuulit katoamisesta?", "text": "Saatuaan tiedon katoamisesta Ruuvi selvitti, mistä tutkijat voivat pyytää hallia ja rekeä koskevia teknisiä tietoja.", "basicQuestion": "next" },
+        { "id": "basic-ruuvi-heard", "source": "ruuvi", "topic": "Milloin, miten tai keneltä kuulit katoamisesta? Miten sait tiedon?", "text": "Ruuvi kuuli katoamisesta henkilöstöltä yövuoron ilmoituksen jälkeen.", "basicQuestion": "heard" },
+        { "id": "basic-ruuvi-help", "source": "ruuvi", "topic": "Miten voit auttaa tutkinnassa? Mitä sinulta kannattaa kysyä?", "text": "Ruuvi voi auttaa tulkitsemaan rekikaluston mittoja ja selittää, millaisia tietoja hallin teknisistä järjestelmistä voi saada.", "basicQuestion": "help" },
+        { "id": "basic-pihka-where", "source": "pihka", "topic": "Missä olit? Missä liikuit katoamisyönä? Mitä teit illalla?", "text": "Pihka kävi katoamisiltana turvallisuusosaston työtiloissa.", "basicQuestion": "where" },
+        { "id": "basic-pihka-saw", "source": "pihka", "topic": "Mitä näit tai huomasit? Näitkö mitään hallissa tai katoamisen aikaan?", "text": "Pihka näki hallissa reen tyhjän säilytyspaikan katoamisilmoituksen jälkeen.", "basicQuestion": "saw" },
+        { "id": "basic-pihka-next", "source": "pihka", "topic": "Mitä teit seuraavaksi? Mihin ryhdyit, kun kuulit katoamisesta?", "text": "Ilmoituksen jälkeen Pihka ryhtyi kirjaamaan hallia koskevia havaintoja turvallisuusselvitystä varten.", "basicQuestion": "next" },
+        { "id": "basic-pihka-heard", "source": "pihka", "topic": "Milloin, miten tai keneltä kuulit katoamisesta? Miten sait tiedon?", "text": "Yövuoron virallinen katoamisilmoitus välitettiin Pihkalle turvallisuustarkastajan tehtävän vuoksi.", "basicQuestion": "heard" },
+        { "id": "basic-pihka-help", "source": "pihka", "topic": "Miten voit auttaa tutkinnassa? Mitä sinulta kannattaa kysyä?", "text": "Pihka voi selittää, miten turvallisuushavainnot kirjataan ja mistä selvityksiä voi pyytää.", "basicQuestion": "help" },
+        { "id": "basic-pihka-access", "source": "pihka", "topic": "Pääsetkö halliin? Onko sinulla avain tai lupa käydä siellä?", "text": "Pihka voi käydä hallissa työtehtäviin kuuluvilla turvallisuustarkastuksilla.", "basicQuestion": "access" },
+        { "id": "basic-kaneli-saw", "source": "kaneli", "topic": "Mitä näit tai huomasit? Näitkö mitään hallissa tai katoamisen aikaan?", "text": "Kaneli ei nähnyt henkilökohtaisesti, mitä hallissa tapahtui katoamishetkellä.", "basicQuestion": "saw" },
+        { "id": "basic-kaneli-next", "source": "kaneli", "topic": "Mitä teit seuraavaksi? Mihin ryhdyit, kun kuulit katoamisesta?", "text": "Kuultuaan katoamisesta Kaneli selvitti liiton väeltä, mitä henkilöstölle oli kerrottu ja tarvitsiko joku apua.", "basicQuestion": "next" },
+        { "id": "basic-kaneli-heard", "source": "kaneli", "topic": "Milloin, miten tai keneltä kuulit katoamisesta? Miten sait tiedon?", "text": "Kaneli kuuli katoamisesta henkilöstölle välitetystä ilmoituksesta.", "basicQuestion": "heard" },
+        { "id": "basic-kaneli-help", "source": "kaneli", "topic": "Miten voit auttaa tutkinnassa? Mitä sinulta kannattaa kysyä?", "text": "Kaneli voi kertoa henkilöstön ja liiton asioista sekä auttaa selvittämään oman liittonsa tilaisuuksien osallistujia.", "basicQuestion": "help" },
+        { "id": "basic-kaneli-access", "source": "kaneli", "topic": "Pääsetkö halliin? Onko sinulla avain tai lupa käydä siellä?", "text": "Luottamusmiehen tehtävä ei itsessään anna Kanelille teknisiä käyttöoikeuksia halliin.", "basicQuestion": "access" },
+        { "id": "basic-noki-saw", "source": "noki", "topic": "Mitä näit tai huomasit? Näitkö mitään hallissa tai katoamisen aikaan?", "text": "Noki näki hallin säilytyspaikan tyhjänä tarkastuskierroksellaan klo 00.05.", "basicQuestion": "saw" },
+        { "id": "basic-noki-next", "source": "noki", "topic": "Mitä teit seuraavaksi? Mihin ryhdyit, kun kuulit katoamisesta?", "text": "Kun Noki havaitsi reen kadonneen, hän ilmoitti siitä vuoron vastuuhenkilölle.", "basicQuestion": "next" },
+        { "id": "basic-noki-heard", "source": "noki", "topic": "Milloin, miten tai keneltä kuulit katoamisesta? Miten sait tiedon?", "text": "Noki havaitsi katoamisen itse klo 00.05 tarkastuskierroksella.", "basicQuestion": "heard" },
+        { "id": "basic-noki-help", "source": "noki", "topic": "Miten voit auttaa tutkinnassa? Mitä sinulta kannattaa kysyä?", "text": "Noki voi kertoa omista tarkastuskierroksistaan ja siitä, mitä hän havaitsi hallissa.", "basicQuestion": "help" },
+        { "id": "basic-noki-access", "source": "noki", "topic": "Pääsetkö halliin? Onko sinulla avain tai lupa käydä siellä?", "text": "Noki voi työvuorossaan käydä hallissa tekemässä rutiinitarkastuksia.", "basicQuestion": "access" },
+        { "id": "basic-havu-where", "source": "havu", "topic": "Missä olit? Missä liikuit katoamisyönä? Mitä teit illalla?", "text": "Havu työskenteli osan katoamisillasta varasto-osaston tiloissa luetteloiden parissa.", "basicQuestion": "where" },
+        { "id": "basic-havu-saw", "source": "havu", "topic": "Mitä näit tai huomasit? Näitkö mitään hallissa tai katoamisen aikaan?", "text": "Havulla ei ollut omaa näköhavaintoa reen siirtämisestä.", "basicQuestion": "saw" },
+        { "id": "basic-havu-next", "source": "havu", "topic": "Mitä teit seuraavaksi? Mihin ryhdyit, kun kuulit katoamisesta?", "text": "Katoamisilmoituksen jälkeen Havu alkoi vertailla varastoluetteloita mahdollisten säilytyspaikkojen selvittämiseksi.", "basicQuestion": "next" },
+        { "id": "basic-havu-heard", "source": "havu", "topic": "Milloin, miten tai keneltä kuulit katoamisesta? Miten sait tiedon?", "text": "Havu sai tiedon katoamisesta, kun varasto-osastoa pyydettiin selvittämään mahdollisia säilytyspaikkoja.", "basicQuestion": "heard" },
+        { "id": "basic-havu-help", "source": "havu", "topic": "Miten voit auttaa tutkinnassa? Mitä sinulta kannattaa kysyä?", "text": "Havu voi auttaa tulkitsemaan vanhoja ja uusia varastoluetteloita sekä tilojen käyttötarkoituksia.", "basicQuestion": "help" },
+        { "id": "basic-havu-access", "source": "havu", "topic": "Pääsetkö halliin? Onko sinulla avain tai lupa käydä siellä?", "text": "Havun tavallinen työalue on varastot. Hän ei vastaa reen säilytyshallin teknisistä käyttöoikeuksista.", "basicQuestion": "access" },
+        { "id": "basic-vilho-where", "source": "vilho", "topic": "Missä olit? Missä liikuit katoamisyönä? Mitä teit illalla?", "text": "Vilho oli osan katoamisillasta johdon työtiloissa hoitamassa operatiivisia asioita.", "basicQuestion": "where" },
+        { "id": "basic-vilho-saw", "source": "vilho", "topic": "Mitä näit tai huomasit? Näitkö mitään hallissa tai katoamisen aikaan?", "text": "Vilho ei ollut reen siirron silminnäkijä. Hänen tietonsa katoamisesta perustuu ilmoitukseen.", "basicQuestion": "saw" },
+        { "id": "basic-vilho-next", "source": "vilho", "topic": "Mitä teit seuraavaksi? Mihin ryhdyit, kun kuulit katoamisesta?", "text": "Katoamisilmoituksen saatuaan Vilho käynnisti sisäisen selvityksen ja pyysi välittämään havainnot tutkinnalle.", "basicQuestion": "next" },
+        { "id": "basic-vilho-heard", "source": "vilho", "topic": "Milloin, miten tai keneltä kuulit katoamisesta? Miten sait tiedon?", "text": "Yövuoron katoamisilmoitus välitettiin johdolle, ja sitä kautta Vilho sai tiedon.", "basicQuestion": "heard" },
+        { "id": "basic-vilho-help", "source": "vilho", "topic": "Miten voit auttaa tutkinnassa? Mitä sinulta kannattaa kysyä?", "text": "Vilho voi kertoa johdon tekemistä päätöksistä ja siitä, mistä niitä koskevat asiakirjat voi pyytää.", "basicQuestion": "help" },
+        { "id": "basic-vilho-access", "source": "vilho", "topic": "Pääsetkö halliin? Onko sinulla avain tai lupa käydä siellä?", "text": "Vilho johtaa toimintaa. Hallin teknisistä käyttöoikeuksista hän ohjaa kysymään tekniseltä osastolta.", "basicQuestion": "access" },
+        { "id":"arki-ruuvi-tyokalut","source":"ruuvi","topic":"Millaisilla välineillä työskentelet? Miksi taskussasi on teippiä? Mitä kannat mukana töissä?","text":"Ruuvi pitää työpöydällään pientä ruuvimeisselisarjaa ja merkitsee omat työkalunsa violetilla teipillä, jotta ne löytyvät yhteiseltä huoltopöydältä.","storyUse":"background" },
+        { "id":"arki-ruuvi-kuuntelu","source":"ruuvi","topic":"Kuunteletko musiikkia töissä? Onko sinulla kuulokkeita? Millainen teknisen osaston työpiste on?","text":"Teknisen osaston työpisteellä on vanha radio, mutta Ruuvi kytkee sen pois päältä mittausten ajaksi, jotta työpisteellä on rauhallista.","storyUse":"background", "details": [{"id":"radion-vari","anchorFact":"detail-arki-ruuvi-kuuntelu","topic":"työpisteen vanhan radion kuoren väri","guidance":"Keksi radion kotelolle arkinen väri. Käytä yksikön nominatiivia, esimerkiksi maitokahvinruskea. Radio pysyy vanhana ja sillä on sama käyttötarkoitus.","template":"Ruuvin työpisteen vanhan radion kuori on {0}.","pattern":"\\p{L}{0,26}(?:sininen|ruskea|musta|harmaa|vihreä|punainen|valkoinen|beige|keltainen|violetti|oranssi|okra)"}] },
+        { "id":"arki-pihka-vihko","source":"pihka","topic":"Mitä kirjoitat vihkoosi? Miksi sinulla on eri värisiä kyniä? Miten teet tavalliset muistiinpanot?","text":"Pihka tekee alustavat muistiinpanot ruutuvihkoon. Hän käyttää vihreää kynää, kun tarkistuskohta on kunnossa, ja lyijykynää, kun kohta on vielä auki.","storyUse":"background" },
+        { "id":"arki-pihka-lounas","source":"pihka","topic":"Missä pidät lounastauon? Syötkö muiden kanssa? Millainen taukosi yleensä on?","text":"Pihka käy yleensä taukohuoneessa ennen yhteistä lounasaikaa ja lukee samalla päivän sääennusteen. Kyse on tavasta, ei katoamisillan tapahtumasta.","storyUse":"background" },
+        { "id":"arki-kaneli-kokoukset","source":"kaneli","topic":"Miten liiton tavalliset kokoukset sujuvat? Kuka pitää pöytäkirjaa? Onko teillä yhteisiä kokouskäytäntöjä?","text":"Liiton tavallisissa kokouksissa pöytäkirjanpitäjä vaihtuu vuorotellen. Kaneli pitää työjärjestyksen usein paperilla, koska haluaa voida vetää valmiit kohdat yli.","storyUse":"background" },
+        { "id":"arki-kaneli-leivonta","source":"kaneli","topic":"Leivotko itse? Mikä jouluherkku on mieluisin? Mikä on lempipiparkakkusi?","text":"Kaneli syö mieluiten ohuita sydänpiparkakkuja sellaisenaan. Kuorrutteen hän jättää mielellään niille, joiden mielestä tauolla pitää tehdä lisää töitä.","storyUse":"background" },
+        { "id":"arki-noki-taukotakki","source":"noki","topic":"Mitä puet yövuorossa? Onko sinulla heijastinta? Mistä vaatteesi tunnistaa?","text":"Nokin tummansinisessä työtakissa on ommeltu heijastin selkämyksessä. Tauolla hän laskee takin yleensä pukuhuoneen naulaan.","storyUse":"background" },
+        { "id":"arki-noki-peliajanviete","source":"noki","topic":"Mitä teet tauolla? Miten vietät tavallisen pöytätauon? Onko sinulla ajanvietettä?","text":"Noki tekee tauoilla ristikoita. Hän suosii lyhyitä, koska pitkien ristikoiden vieressä olevat pienet numerot ovat hankalia lukea hämärässä.","storyUse":"background", "details": [{"id":"ristikkotyyppi","anchorFact":"detail-arki-noki-peliajanviete","topic":"Nokin suosimien lyhyiden ristikoiden tyyppi","guidance":"Keksi yksi lyhyisiin sanaristikoihin sopiva ristikkomuoto tai kevyt teema, esimerkiksi eläinaiheinen kuvaristikko. Vastaa partitiivin monikossa. Älä nimeä lehteä, julkaisua, kellonaikaa tai muuta toimintaa katoamisyöltä.","template":"Noki tekee tauoillaan mieluiten lyhyitä {0}.","pattern":"(?:\\p{L}+ ){0,2}\\p{L}*ristikoita"}] },
+        { "id":"arki-havu-luettelo","source":"havu","topic":"Miten järjestät tavalliset toimistotarvikkeet? Mitä mapit tai värimerkinnät tarkoittavat?","text":"Havu pitää toimistotarvikkeiden paperiluetteloita harmaissa mapeissa. Keltaiset välilehdet ovat hänen henkilökohtaisia muistilappujaan puuttuvista tuotenimistä.","storyUse":"background" },
+        { "id":"arki-havu-varaosat","source":"havu","topic":"Kierrätättekö pakkauksia? Miksi varastossa on eriparisia laatikoita? Mitä teette tyhjille laatikoille?","text":"Havu käyttää ehjät laatikot uudelleen. Eriparinen kansi kertoo hänelle vain siitä, että laatikko mahtui takaisin hyllyyn.","storyUse":"background" },
+        { "id":"arki-vilho-poyta","source":"vilho","topic":"Miksi työpöydälläsi on kaksi kalenteria? Miten hoidat ajanvaraukset? Kumpi kalenteri on sinun?","text":"Vilholla on työpöydällään kaksi kalenteria. Toisessa ovat kokoukset ja toisessa henkilöstön merkkipäivät, sillä hänen mukaansa kahvitilaisuudetkin ansaitsevat oman suunnitelman.","storyUse":"background" },
+        { "id":"arki-vilho-koriste","source":"vilho","topic":"Miksi työhuoneessasi on paperitähti? Kuka teki koristeen? Pidätkö joulukoristeista?","text":"Vilhon työhuoneen hopeinen paperitähti jäi edellisen vuoden taittelukilpailusta. Hän ei ole irrottanut sitä, koska teippi saattaisi viedä maalin mukanaan.","storyUse":"background" },
+        { "id":"sivu-valo-noki","source":"noki","topic":"Näitkö punaisen valon tai välähdyksen pihalla? Oliko illalla näkyvissä merkkivaloja?","text":"Noki huomasi pihalta pari punaista välähdystä hieman ennen klo 23.00. Hän ei pystynyt näkökulmastaan erottamaan, mistä valo tuli.","storyUse":"sideLead" },
+        { "id":"sivu-valo-halli","source":"halli","topic":"Mitä pihan punaisesta valosta tai heijastuksesta voi päätellä? Mistä suunnasta valo näkyi?","text":"Pihan puolelta näkyy teknisen osaston sivuikkuna. Ikkuna on eri seinällä kuin reen hallin kulkuovi.","storyUse":"sideLead" },
+        { "id":"sivu-valo-ruuvi","source":"ruuvi","topic":"Mistä pihan punainen valo tai merkkivalo tuli? Kuka kokeili punaista työvaloa ja milloin?","text":"Ruuvi testasi punaista paristokäyttöistä työvaloa omalla huoltopöydällään hieman ennen klo 23.00. Pöydän vierestä valo näkyi sivuikkunan kautta pihalle. Valo ei kuulunut hallin valvontajärjestelmään.","storyUse":"sideLead","searchTerms":[["punai"],["valo","välähd","vilkk"],["mistä","kuka","miksi","mitä","selitä","ajoit","merkint","selvitä","alkuper","lähde","oliko","onko","näytä","kerro"]],"requiresSearch":true },
+        { "id":"sivu-valo-arkisto","source":"arkisto","topic":"Näytä punaisen merkkivalon huoltotarkistus. Kirjattiinko punaisen valon testistä jotain?","text":"Työvälinelapun merkintä klo 22.54 koskee paristokäyttöisen punaisen työvalon testausta teknisen osaston pöydällä.","storyUse":"sideLead","searchTerms":[["punai"],["valo","välähd","vilkk"],["mistä","kuka","miksi","mitä","selitä","ajoit","merkint","selvitä","alkuper","lähde","oliko","onko","näytä","kerro"]],"requiresSearch":true },
+        { "id":"sivu-kello-noki","source":"noki","topic":"Kuuluiko yöllä outoja ääniä, kellon soittoa tai kilahduksia? Mitä kuulit käytävältä?","text":"Noki kuuli noin klo 23.12 sivukäytävältä kaksi kellon kilahdusta. Hän ei nähnyt soittajaa eikä osaa yhdistää ääntä tiettyyn oveen.","storyUse":"sideLead" },
+        { "id":"sivu-kello-kaneli","source":"kaneli","topic":"Mistä kellon kilahdus johtui? Oliko sivukäytävällä harjoituksia tai kellonsoittoa?","text":"Kaneli tietää, että henkilöstökuoro harjoitteli sivukäytävän päässä laulun aloituksia noin klo 23.10. He käyttivät messinkikelloa aloitusmerkkinä.","storyUse":"sideLead","searchTerms":[["kellon kilahdus","kello kilahti","kilahd","kellonsoitto","messinkikello","helähd","kellon ää","kelloja","kellot"],["mistä","kuka","miksi","mitä","selitä","ajoit","merkint","selvitä","alkuper","lähde","oliko","onko","näytä","kerro"]],"requiresSearch":true },
+        { "id":"sivu-kello-havu","source":"havu","topic":"Kuka lainasi messinkikellon varastosta ja mihin? Oliko kellosta lainaustietoa?","text":"Havu luovutti pienen messinkikellon henkilöstökuorolle ennen harjoituksia. Kello oli taukotilan väline, jolla ei ollut rekivaraston laitetunnusta.","storyUse":"sideLead","searchTerms":[["kellon kilahdus","kello kilahti","kilahd","kellonsoitto","messinkikello","helähd","kellon ää","kelloja","kellot"],["lain","varasto","kuka","mihin","selitä","oliko","onko","näytä","kerro"]],"requiresSearch":true },
+        { "id":"sivu-kello-arkisto","source":"arkisto","topic":"Mitä kuoron merkinnät kertovat kellonsoitosta? Onko kellon äänen ajankohta kirjattu?","text":"Kuoron harjoituslistassa aloitusmerkin kokeilu on kirjattu sivukäytävän harjoitushuoneessa klo 23.12. Soittovuoroja ei merkitty.","storyUse":"sideLead","searchTerms":[["kellon kilahdus","kello kilahti","kilahd","kellonsoitto","messinkikello","helähd","kellon ää","kelloja","kellot"],["merkint","kello","harjoitu","arkisto","kellonaik","oliko","onko","näytä","kerro"]],"requiresSearch":true },
+        { "id":"sivu-nauha-halli","source":"halli","topic":"Oliko ulko-oven lähellä naulakossa kangasta, narua tai kuituja? Mitä tiedetään sinisestä nauhasta ja lapusta T-03?","text":"Hallin ulkopuolen naulakossa roikkuu katkennut sininen kangasnauha. Sen paperilapussa lukee T-03. Nauha ei ole hallin ovessa kiinni.","storyUse":"sideLead" },
+        { "id":"sivu-nauha-pihka","source":"pihka","topic":"Onko naulakon sininen nauha turvasinetti tai hallin kulkutunniste? Mitä lappu T-03 tarkoittaa turvallisuuden kannalta?","text":"Pihka tarkasti sinisen T-03-nauhan. Se ei ole viraston käyttämä turvasinetti eikä kulkutunniste.","storyUse":"sideLead","searchTerms":[["sininen nauha","sininen kangassuikale","sininen kangas","sinistä nauhaa","t-03","sinisellä nauh","sinisestä nauh","sinisen nauh","sinisen kang","sinisestä kang","sinisellä kang"],["sinet","turva","tunnis","mitä","tarkas","oliko","onko","näytä","kerro"]],"requiresSearch":true },
+        { "id":"sivu-nauha-havu","source":"havu","topic":"Mistä sininen kangasnauha tai T-03-lappu oli peräisin? Mitä sillä sidottiin?","text":"Havu tunnistaa T-03-lapun taukotilan verhojen korjauserästä. Sinisellä nauhalla sidottu kangaspino odotti noutoa hallin ulkopuolen naulakossa.","storyUse":"sideLead","searchTerms":[["sininen nauha","sininen kangassuikale","sininen kangas","sinistä nauhaa","t-03","sinisellä nauh","sinisestä nauh","sinisen nauh","sinisen kang","sinisestä kang","sinisellä kang"],["mistä","kuka","miksi","mitä","selitä","ajoit","merkint","selvitä","alkuper","lähde","oliko","onko","näytä","kerro"]],"requiresSearch":true },
+        { "id":"sivu-nauha-arkisto","source":"arkisto","topic":"Onko T-03:lle asiakirjaa tai varastomerkintää? Mihin sininen nauha liittyi?","text":"Taukotilan tekstiililistan rivi T-03 koskee verhojen korjauserää. Rivi ei kuulu reen tai hallin kulunvalvonnan luetteloon.","storyUse":"sideLead","searchTerms":[["sininen nauha","sininen kangassuikale","sininen kangas","sinistä nauhaa","t-03","sinisellä nauh","sinisestä nauh","sinisen nauh","sinisen kang","sinisestä kang","sinisellä kang"],["kirja","lista","asiakir","arkisto","merkint","selvitä","oliko","onko","näytä","kerro"]],"requiresSearch":true },
+        { "id":"sivu-kuori-arkisto","source":"arkisto","topic":"Mitä johdon ilmoitustaulun suljetun tai sinetöidyn kirjekuoren päällä lukee? Onko johdolla salaisia viestejä?","text":"Johdon ilmoitustaululla on sinetöity kirjekuori, jossa lukee ”Avataan 2.12. Äänestyksen tulos”. Kuori ei kerro, mistä äänestettiin.","storyUse":"sideLead" },
+        { "id":"sivu-kuori-kaneli","source":"kaneli","topic":"Mistä johdon kirjekuoren äänestystulos on? Mikä jälkiruokaäänestys henkilöstöllä oli?","text":"Kaneli keräsi taukotilan jälkiruokaäänestyksen äänet. Vaihtoehdot olivat kaakao ja riisipuuro. Henkilöstö sopi, että tulos julkistetaan 2.12.","storyUse":"sideLead","searchTerms":[["suljettu kirjekuori","sinetöity kirjekuori","jälkiruokaäänestys","salaista kuorta","sinetti kuores","äänestystulos","sinetöidystä kirjekuor","sinetöidyn kirjekuor","suljetun kirjekuor","suljetusta kirjekuor","suljetusta kuor","sinetöit kuor","jälkiruokaäänes"],["mistä","kuka","miksi","mitä","selitä","ajoit","merkint","selvitä","alkuper","lähde","oliko","onko","näytä","kerro"]],"requiresSearch":true },
+        { "id":"sivu-kuori-vilho","source":"vilho","topic":"Miksi johdon kirjekuori tai äänestystulos salattiin? Onko sinetöity kirjekuori sinun?","text":"Vilho vahvistaa panneensa kuoreen henkilöstön jälkiruokaäänestyksen tuloslapun. Kuori suljettiin etukäteen sovittuun tulosten julkistukseen asti.","storyUse":"sideLead","searchTerms":[["suljettu kirjekuori","sinetöity kirjekuori","jälkiruokaäänestys","salaista kuorta","sinetti kuores","äänestystulos","sinetöidystä kirjekuor","sinetöidyn kirjekuor","suljetun kirjekuor","suljetusta kirjekuor","suljetusta kuor","sinetöit kuor","jälkiruokaäänes"],["mistä","kuka","miksi","mitä","selitä","ajoit","merkint","selvitä","alkuper","lähde","oliko","onko","näytä","kerro"]],"requiresSearch":true },
+        { "id":"sivu-kuori-pihka","source":"pihka","topic":"Onko sinetöity kirjekuori turvallisuusasiakirja? Käytetäänkö jälkiruokaäänestyksen sinettiä turvallisuuspapereissa?","text":"Pihka ei tunnista ilmoitustaulun kirjekuoren leimaa turvallisuusasiakirjojen merkinnäksi. Kuoren leimassa on kahvikuppi.","storyUse":"sideLead","searchTerms":[["suljettu kirjekuori","sinetöity kirjekuori","jälkiruokaäänestys","salaista kuorta","sinetti kuores","äänestystulos","sinetöidystä kirjekuor","sinetöidyn kirjekuor","suljetun kirjekuor","suljetusta kirjekuor","suljetusta kuor","sinetöit kuor","jälkiruokaäänes"],["turvalli","leima","sinet","tunnis","asiakir","oliko","onko","näytä","kerro"]],"requiresSearch":true },
+        { "id":"map-halli-yleiskuva","source":"halli","topic":"Tutkin säilytyshallia. Mitä hallissa näkyy? Millainen reen paikka ja hallin layout ovat?","text":"Säilytyshallin keskellä on lattiaan maalattu säilytyspaikka ja tunnus JR-01. Reen paikka on tyhjä. Seinän vieressä on koukkuja, suojapeitteitä ja puinen varustepenkki." },
+        { "id":"map-halli-valaistus","source":"halli","topic":"Oliko säilytyshalli pimeä? Miten valaistus toimii? Näkeekö halliin ulkoa?","text":"Hallin työvalot saa päälle sisäänkäynnin vierestä. Ovessa ei ole ikkunaa, joten hallin keskellä olevaa reen paikkaa ei näe suljetun ulko-oven läpi.","storyUse":"background" },
+        { "id":"map-halli-varusteet","source":"halli","topic":"Mitä hallin penkillä tai hyllyillä on? Oliko hallissa työkaluja, peitteitä tai lisävarusteita?","text":"Varustepenkillä on taiteltuja suojapeitteitä ja tyhjä tarvikekori. Työvälineet on merkitty penkin reunaan, mutta pelkästä penkistä ei voi päätellä, kuka siellä kävi.","storyUse":"background" },
+        { "id":"map-tekniikka-yleiskuva","source":"tekniikka","topic":"Tutkin teknistä osastoa. Mitä teknisellä osastolla näkyy? Kuvaile huoltopöytää ja työtilaa.","text":"Teknisellä osastolla on huoltopöytiä, piirustuskaappi ja taulu avoimille huoltotöille. Pöydät on nimetty työtehtävien mukaan: kalusto, valaistus ja valvonta." },
+        { "id":"map-tekniikka-mittavalineet","source":"tekniikka","topic":"Mitä teknisen osaston työpöydillä on? Mitä mittalaitteita siellä säilytetään?","text":"Kalustopöydällä on mittanauha, kierretulkkeja ja lajiteltuja aluslevyjä. Mittavälineiden vieressä olevassa lapussa lukee ”Palauta mittanauha rullattuna”.","storyUse":"background" },
+        { "id":"map-tekniikka-tyotaulu","source":"tekniikka","topic":"Mitä teknisen osaston huoltotaulussa lukee? Mitä pientä huoltoa työlistalla on?","text":"Yleisten töiden taululla on listattu työpöytäradion antennin vaihto ja varalamppujen laskenta. Reen turvapäätökset eivät kuulu tälle työlistalle.","storyUse":"background" },
+        { "id":"map-tauko-yleiskuva","source":"taukotila","topic":"Tutkin tonttujen taukotilaa. Mitä taukotilassa näkyy? Mitä pöydillä ja ilmoitustaululla on?","text":"Tonttujen taukotilassa on pitkä pöytä, mukihylly ja korkkitaulu. Taululla on taukovuoroja. Tyhjät mukit ja vanhat laput ovat kaikkien nähtävillä." },
+        { "id":"map-tauko-huhut","source":"taukotila","topic":"Mitä huhuja taukotilassa liikkuu? Mitä tontut puhuvat reen katoamisesta? Levitetäänkö täällä varmoja tietoja?","text":"Taukotilassa kiertävät arvaukset, että reki vietiin huoltoon tai että se on siirretty kokeita varten. Kukaan taukotilan keskustelijoista ei sano nähneensä itse siirtoa." },
+        { "id":"map-tauko-ilmoitustaulu","source":"taukotila","topic":"Mitä tonttujen ilmoitustaululla lukee? Onko taululla taukotapoihin liittyviä lappuja?","text":"Taukovuorolistaan on kiinnitetty lappu, jossa muistutetaan, ettei glögiastiaan saa jättää maustepussia yön yli. Lappua ei ole päivätty.","storyUse":"background" },
+        { "id":"map-turva-yleiskuva","source":"turvallisuus","topic":"Tutkin turvallisuusosastoa. Mitä työpisteellä näkyy? Miten raportit ja vuorolistat on järjestetty?","text":"Turvallisuusosastolla on vuorotaulu ja kaksi raporttilokeroa: saapuneet ja palautetut. Vartijoiden tavalliset kierrosmerkinnät säilytetään erillään johdon päätöksistä." },
+        { "id":"map-turva-kierroslomake","source":"turvallisuus","topic":"Mitä vartijan kierroslomakkeessa kysytään? Onko turvallisuusosastolla päivystyslomaketta?","text":"Tyhjässä kierroslomakkeessa on kentät ajalle, kohteelle ja poikkeamalle. Tyhjä lomake ei kerro, kuka oli missäkin paikassa katoamisiltana.","storyUse":"background" },
+        { "id":"map-turva-viestikanava","source":"turvallisuus","topic":"Kenelle poikkeamista ilmoitetaan? Miten turvallisuusosastolle tehdään ilmoitus?","text":"Turvallisuusosaston ilmoitusohjeessa poikkeama kirjataan päivystäjälle. Vartija merkitsee havaintonsa itse ja kertoo erikseen, jos kyse on toiselta kuullusta tiedosta.","storyUse":"background" },
+        { "id":"map-varastot-yleiskuva","source":"varastot","topic":"Tutkin kartan varastoja. Mitä tavaraa varastoissa näkyy? Miten varastopaikat on merkitty?","text":"Varastohyllyissä on pakkaustarvikkeita, varaosia ja varasuojia. Hyllynreunassa on tilatunnus ja tuotelappu, ja siirtopöydällä on käyttömerkintöjä varten luettelo." },
+        { "id":"map-varastot-kirjaustapa","source":"varastot","topic":"Miten varastokirjanpito toimii? Mitä normaaliin siirtomerkintään pitää kirjata?","text":"Tavallisessa siirtomerkinnässä näkyvät tuotenimi, lukumäärä ja kohdetila. Samannäköistä laatikkoa ei voi tunnistaa sisällöltään ilman nimikettä.","storyUse":"background" },
+        { "id":"map-varastot-vaihtokannet","source":"varastot","topic":"Miksi varastojen laatikoissa on eriparisia kansia? Ovatko laatikot rikottuja?","text":"Ehjiä laatikoita ja kansia käytetään uudelleen. Yhdessä kannessa on yliviivattu vanha nimike ja sen alla uudempi tarra.","storyUse":"background" },
+        { "id":"map-porotalli-yleiskuva","source":"porotalli","topic":"Tutkin porotallia. Mitä porotallissa näkyy? Kuvaile porojen karsinat ja ruokintapaikka.","text":"Porotallissa on rivissä karsinoita, ruokintapöytä ja valjasnaulakko. Lattialla on puhtaita kuivikkeita. Rudolf kurkottaa uteliaana käytävän suuntaan." },
+        { "id":"map-porotalli-lasku","source":"porotalli","topic":"Ovatko kaikki porot tallella? Montako poroa tallissa on? Missä Rudolf ja muut porot ovat?","text":"Porotallissa ovat tallella kaikki kahdeksan poroa ja Rudolf. Pelkkä lasku kertoo porojen tilanteen tarkastushetkellä." },
+        { "id":"map-porotalli-valjaat","source":"porotalli","topic":"Tarkastan porotallin valjaat. Ovatko vetovaljaat tallissa? Mitä karsinoiden ulkopuolella roikkuu?","text":"Vetovaljaat riippuvat valjasnaulakossa. Kussakin naulassa on poron nimilappu. Valjaiden nykyinen paikka ei kerro, missä ne olivat jokaisena yön hetkenä." },
+        { "id":"map-porotalli-ruokinta","source":"porotalli","topic":"Mitä poroille tarjotaan? Mitä porotallin ruokintataulussa lukee? Mikä Rudolfin lempiherkku on?","text":"Ruokintataululla on ohjeita vedestä ja heinän jakamisesta. Rudolfin nimen alle on piirretty porkkana ja kirjoitettu ”vain hoitajan luvalla”.","storyUse":"background" },
+        { "id":"map-toimisto-yleiskuva","source":"toimisto","topic":"Tutkin johtajan toimistoa. Mitä kirjoituspöydällä ja seinätaululla näkyy?","text":"Johtajan toimistossa on kaksi kalenteria, asiakirjateline ja ilmoitustaulu. Pöydällä on päiväämistä odottavia asiakirjakansia ja huoneen ikkunassa riippuu paperitähti." },
+        { "id":"map-toimisto-asiakirjatapa","source":"toimisto","topic":"Mitä johtajan toimiston kahdessa asiakirjatelineessä on? Miten päätökset kiertävät?","text":"Pöydän lokerot on nimetty ”Päätettäväksi” ja ”Palautettu”. Saapuneista asiakirjoista kirjataan päiväys ennen käsittelyä. Lokeron nimi ei yksin kerro asiakirjan sisältöä.","storyUse":"background" },
+        { "id":"map-toimisto-kuori","source":"toimisto","topic":"Mitä johtajan toimiston ilmoitustaulun sinetöidyn kirjekuoren päällä lukee? Mitä äänestystulosta koskeva kuori sanoo?","text":"Johdon ilmoitustaululla on sinetöity kirjekuori, jossa lukee ”Avataan 2.12. Äänestyksen tulos”. Kuori ei kerro, mistä äänestettiin.","storyUse":"sideLead" },
+        { "id":"map-siipi-yleiskuva","source":"huoltosiipi","topic":"Tutkin vanhaa huoltosiipiä. Mitä vanhassa huoltosiivessä, sen käytävällä ja ovissa näkyy?","text":"Vanhassa huoltosiivessä on kuluneita ovikylttejä ja paikoin käytöstä poistettuja tiloja. Käytävän seinässä on vanhoja maalattuja tilatunnuksia, mutta ne eivät kerro huoneiden nykyistä sisältöä." },
+        { "id":"map-siipi-opasteet","source":"huoltosiipi","topic":"Kuinka luen vanhan huoltosiiven ovikylttejä? Onko ovimerkinnöistä tai vanhoista kartoista apua?","text":"Vanhoissa tilatunnuksissa on kirjain ja numero. Uudempi käytössä oleva merkintä voi olla pahvikortissa vanhan tunnuksen päällä. Tunnuksen ja käyttötarkoituksen vertailu onnistuu varastoluetteloista." },
+        { "id":"map-siipi-tavarahylly","source":"huoltosiipi","topic":"Mitä huoltosiiven yhteisellä tavarahyllyllä on? Onko käytävällä irrallisia esineitä?","text":"Käytävän yhteisellä hyllyllä on tyhjä peltirasia, vanhoja oven nimikekortteja ja vaihdelamppuja. Hylly ei ole minkään yksittäisen huoneen sisältöluettelo.","storyUse":"background" }
+      ]
+    },
+    {
+      "day": 2, "title": "Glögimukin tutkimustulokset",
+      "text": "Hallista löydetyn glögimukin pohjaan on merkitty N.N. Mukin omistajaksi on tunnistettu yövahti Noki Nenä.",
+      "clues": [
+        { "id": "d02-1", "source": "halli", "topic": "Tutkin glögimukia, käännän sen ympäri tai tarkastan pohjan. Näkyykö nimikirjaimia? Kenelle glögimuki kuuluu?", "text": "Glögimukin pohjassa lukee N.N. Nimikirjaimet kuuluvat yövahti Noki Nenälle.", "searchTerms": [["glög", "muki", "kuppi", "kupin"]] },
+        { "id": "d02-2", "source": "noki", "topic": "Onko glögimuki sinun? Milloin käyt hallissa ja miten muki jäi sinne?", "text": "Se on minun mukini. Kävin hallissa klo 22.25 ja jätin sen sinne vahingossa. Haluaisin sen kyllä takaisin, kunhan todistusaineistoprosessi sallii.", "searchTerms": [["glög", "muki", "kuppi", "kupin"]] }
+      ]
+    },
+    {
+      "day": 3, "title": "Jalasten jäljet lumessa",
+      "text": "Säilytyshallin ulkopuolella lumessa kulkee kaksi rinnakkaista jalaksenjälkeä. Alustavasti on mahdollista, että pihalla on liikkunut reki.",
+      "clues": [
+        { "id": "d03-1", "source": "halli", "topic": "Tutkin pihaa tai lunta. Mitä jälkiä hallin ulkopuolella näkyy? Mihin jalasten jäljet viittaavat?", "text": "Hallin ulkopuolella lumessa näkyy kaksi rinnakkaista jalaksenjälkeä. Pelkkä jälkien muoto ei vielä kerro, mikä reki ne jätti.", "searchTerms": [["piha", "pihal", "lumi", "lumes", "jalas", "jalaks", "jalast"]] }
+      ]
+    },
+    {
+      "day": 4, "title": "Valvontakameroiden raportti",
+      "text": "Säilytyshallin kameratallenteista puuttuu 15 minuuttia. Tallenteita ei ole väliltä 23.35–23.50.",
+      "clues": [
+        { "id": "d04-1", "source": "arkisto", "topic": "Tarkistan valvontakamerat, videot tai tallenteiden eheyden. Oliko kameratallenteessa aukko? Mitkä minuutit puuttuvat?", "text": "Hallin kameratallenteesta puuttuu 15 minuuttia, klo 23.35–23.50. Pelkän tallenteen perusteella syytä ei voi päätellä.", "searchTerms": [["kamera", "tallenne", "tallentee", "videovalvonta"]] },
+        { "id":"map-turva-kamera","source":"turvallisuus","topic":"Haen turvallisuusosastolta valvontakameroiden tallenteet tai videovalvontaraportin. Mitkä minuutit tallenteesta puuttuvat?","text":"Hallin kameratallenteesta puuttuu 15 minuuttia, klo 23.35–23.50. Pelkän tallenteen perusteella syytä ei voi päätellä.","searchTerms":[["kamera","tallenne","tallentee","videovalvonta"]] }
+      ]
+    },
+    {
+      "day": 5, "title": "Tonttujen lakkoilmoitus",
+      "text": "**Tonttualan ammattiliitto TAL ry**\nEllei työehtosopimusneuvotteluissa saavuteta ratkaisua 30.11. mennessä, olemme valmiita pysäyttämään joulun.\n\n- Kolmas lakisääteinen piparkakkutauko.\n- Yötyölisä muussakin muodossa kuin rusinoina.\n- Oikeus kieltäytyä laulamasta työaikana.\n- Tonttulakin peseminen työnantajan kustannuksella.\n\n*Kaneli Korppu, pääluottamusmies*",
+      "clues": [
+        { "id": "d05-1", "source": "kaneli", "topic": "Uhkasitko pysäyttää joulun? Miksi lakkovaroitus annettiin? Mitä vaaditte?", "text": "Työtaistelu on työtaistelu. Halusimme kolmannen piparkakkutauon, yötyölisää muussakin muodossa kuin rusinoina, oikeuden olla laulamatta ja lakinpesun työnantajan piikkiin.", "searchTerms": [["lakko", "lakon", "työtaistelu", "rusino", "piparkakkutau"]] },
+        { "id": "d05-2", "source": "kaneli", "topic": "Missä olit katoamishetkellä? Onko sinulla alibi tai olitko kokouksessa?", "text": "Olin katoamisen aikaan liiton etäkokouksessa. Kokoukseen osallistuneet voivat vahvistaa läsnäoloni.", "searchTerms": [["katoamishetk", "katoamisen aikaan", "alibi", "etäkokou", "etäpalaver", "mistä käsin osallistuit kokou", "missä olit", "missä liikuit", "missä vietit iltasi"]], "requiresSearch": true, "basicQuestion": "where", "details": [{"id":"osallistumispaikka","anchorFact":"h55","topic":"liiton etäkokouksen osallistumispaikka","guidance":"Valitse tavallinen liiton työtiloihin kuuluva paikka ja keksi enintään kaksi sitä kuvaavaa sanaa. Paikka voi olla liiton työpiste, työhuone tai neuvotteluhuone. Käytä mistä-sijamuotoa. Älä nimeä kartan tiloja tai lisää huonetunnusta, kellonaikaa, kulkureittiä, todistajaa tai muuta tietoa osallistumisesta.","template":"Kaneli osallistui etäkokoukseen {0}.","pattern":"liiton (?:(?:(?:rauhalliselta|omalta|yhteiseltä|pieneltä|hiljaiselta) )?työpisteeltä|(?:(?:rauhallisesta|omasta|pienestä|hiljaisesta|yhteisestä) )?(?:työhuoneesta|neuvotteluhuoneesta))"}] }
+      ]
+    },
+    {
+      "day": 6, "title": "Yövahdin kuulustelupöytäkirja",
+      "text": "Ensimmäisessä lausunnossaan Noki kertoo nähneensä epäilyttävän hahmon hallin suunnalla. Hän ei pysty tunnistamaan hahmoa eikä ilmoittamaan havainnolle tarkkaa kellonaikaa.",
+      "clues": [
+        { "id": "d06-1", "source": "noki", "topic": "Näitkö jonkun yöllä? Millainen oli epäilyttävä hahmo ja milloin näit sen?", "text": "Näin jonkun hallin suunnalla. Ensimmäisessä lausunnossa taisin kutsua häntä epäilyttäväksi hahmoksi. En tunnistanut häntä, enkä uskalla vannoa kellonaikaa.", "searchTerms": [["hahmo", "näitkö", "ketä näit", "mitä näit"]] }
+      ]
+    },
+    {
+      "day": 7, "title": "Reen tekniset piirustukset",
+      "text": "JR-01:n jalasten väli on 180 cm. Lumessa näkyvien jälkien väli on 90 cm. Pihan jäljet ovat liian lähellä toisiaan ollakseen joulureen.",
+      "clues": [
+        { "id": "d07-1", "source": "halli", "topic": "Mittaan tai vertaan jalasten jälkien leveyttä. Mikä on raideleveys? Ovatko pihan jäljet joulureestä?", "text": "Jälkien väli on 90 cm. JR-01:n piirustusten mukaan oikeiden jalasten väli on 180 cm.", "searchTerms": [["jälk", "jälji", "jalas", "jalaks", "jalast"], ["mitt", "levey", "väli", "etäisy", "vertai"]] },
+        { "id": "d07-2", "source": "arkisto", "topic": "Pyydän JR-01:n tekniset piirustukset tai painon. Mikä on jalasten väli, leveys, omamassa tai paino?", "text": "JR-01:n jalasten väli on 180 cm ja dokumentoitu omamassa 342 kg.", "searchTerms": [["piirustu", "omamassa", "reen pain", "reki pain", "jalasten väli", "jalasten levey"]] },
+        { "id": "d07-3", "source": "ruuvi", "topic": "Miksi pihalla oli kapeammat jalasten jäljet? Testasitko harjoitusrekeä?", "text": "Testasin ulkona pientä harjoitusrekeä klo 22.30. Sen jalasten väli on 90 senttiä. Siellä näkynyt hahmo saatoin hyvin olla minä.", "searchTerms": [["harjoitusre", "pienemp", "90 cm", "kapeat jäl", "kapeamm"]] },
+        { "id":"map-tekniikka-piirustus","source":"tekniikka","topic":"Haen teknisen osaston piirustuskaapista JR-01:n piirustukset. Mikä on reen paino, omamassa tai jalasten väli?","text":"JR-01:n jalasten väli on 180 cm ja dokumentoitu omamassa 342 kg.","searchTerms":[["piirustu","omamassa","reen pain","reki pain","jalasten väli","jalasten levey"]] }
+      ]
+    },
+    {
+      "day": 8, "title": "Teknisen osaston sisäinen sähköposti",
+      "text": "**28.11.2026 klo 14.52 · Ruuvi Ratas → Vilho Viiksi**\n**Aihe: VS: VS: VS: VS: PORO 2.0**\nVilho, järjestelmä ei edelleenkään erota savupiippua liikenneympyrästä. En tiedä, miten voisin ilmaista asian enää yksinkertaisemmin. Ei, tekoälyn luovuutta ei tässä tapauksessa voida pitää kilpailuetuna. Pyydän jälleen kerran lykkäämään koelähtöä.\n*Ruuvi*",
+      "clues": [
+        { "id": "d08-1", "source": "ruuvi", "topic": "Mikä PORO 2.0 on? Miksi varoitit johtoa tai pyysit lykkäämään koelähtöä? Mitä ongelmia navigoinnissa oli?", "text": "PORO 2.0 on marraskuussa käyttöön otettu navigointijärjestelmä. Se sekoitti harjoitusjakelun osoitteet oikeisiin toimituksiin. Pyysin Vilhoa lykkäämään koelähtöä. En ensimmäistä kertaa.", "searchTerms": [["poro 2.0", "navigoin", "koeläh", "sähköpos", "ohjelmistov"]] },
+        { "id": "d08-2", "source": "arkisto", "topic": "Näytä teknisen osaston tai Ruuvin sähköposti. Oliko johtoa varoitettu PORO 2.0:sta ennen lähtöä?", "text": "Ruuvi lähetti Vilholle 28.11. klo 14.52 PORO 2.0:aa koskevan sähköpostin. Hän varoitti savupiippujen ja liikenneympyröiden sekoittamisesta ja pyysi lykkäämään koelähtöä.", "searchTerms": [["sähköpos", "ruuvin viest"]] },
+        { "id":"map-tekniikka-sahkoposti","source":"tekniikka","topic":"Etsin tekniseltä osastolta Ruuvin sähköpostia Vilholle navigointijärjestelmästä. Lähetettiinkö varoitus ennen lähtöä?","text":"Ruuvi lähetti Vilholle 28.11. klo 14.52 PORO 2.0:aa koskevan sähköpostin. Hän varoitti savupiippujen ja liikenneympyröiden sekoittamisesta ja pyysi lykkäämään koelähtöä.","searchTerms":[["sähköpos","ruuvin viest"]] }
+      ]
+    },
+    {
+      "day": 9, "title": "Varastokirjanpidon poikkeama",
+      "text": "Varastokirjanpidosta puuttuu 36 laatikkoa piparkakkuja. Niille ei löydy kirjattua siirtomerkintää.",
+      "clues": [
+        { "id": "d09-1", "source": "havu", "topic": "Montako piparkakkulaatikkoa puuttuu? Mitä varastokirjanpidon poikkeama koskee?", "text": "Kirjanpidon erotus on 36 laatikkoa. Tuoteryhmä on piparkakut. Järjestelmässä ei ole siirtomerkintää.", "searchTerms": [["piparkakku", "36 laatik"]] },
+        { "id": "d09-2", "source": "havu", "topic": "Mihin veit tai piilotit piparkakut? Etsin henkilöstön taukotilasta laatikoita. Selitä piparkakkujen siirto.", "text": "Siirsin laatikot henkilöstön taukotilaan jouluyllätykseksi. Siirto jäi kirjaamatta. Kaikki 36 laatikkoa ovat siellä. Yllätysosuus kyllä kärsi tässä kuulustelussa.", "searchTerms": [["piparkakku", "36 laatik"], ["minne", "mihin", "missä", "tauko", "siirs", "siirto", "piilot"]], "requiresSearch": true },
+        { "id":"map-tauko-piparkakut","source":"taukotila","topic":"Tutkin taukotilan piparkakkulaatikoita. Missä piparkakut tai 36 laatikkoa ovat? Mitä taukotilan laatikoissa on?","text":"Taukotilan sivupöydän takana on 36 laatikkoa, joiden etiketeissä lukee ”Piparkakut”. Laatikot ovat pinossa. Niiden siirtäjää tai tarkoitusta ei voi selvittää pelkistä etiketeistä.","searchTerms":[["piparkakku","pipareit","36 laatik"],["tutki","tarkas","missä","mihin","minne","tauko","piilot"]],"requiresSearch":true },
+        { "id":"map-varastot-piparkakkukirja","source":"varastot","topic":"Tarkistan varastojen piparkakkukirjanpidon. Montako piparkakkulaatikkoa puuttuu?","text":"Kirjanpidon erotus on 36 laatikkoa. Tuoteryhmä on piparkakut. Järjestelmässä ei ole siirtomerkintää.","searchTerms":[["piparkakku","36 laatik"]] }
+      ]
+    },
+    {
+      "day": 10, "title": "Kamerajärjestelmän huoltoaikataulu",
+      "text": "Hallin kamerakatko klo 23.35–23.50 oli merkitty normaaliin huoltoaikatauluun jo kaksi viikkoa aiemmin.",
+      "clues": [
+        { "id": "d10-1", "source": "arkisto", "topic": "Oliko kamerakatko suunniteltu? Pyydän huoltoaikataulun. Sabotoitiinko kameroita?", "text": "Katko 23.35–23.50 oli suunniteltu kaksi viikkoa etukäteen. Aikataulu selittää tallenneaukon.", "searchTerms": [["kamera", "valvonta"], ["huolto", "suunnitel", "ajast", "saboto", "manipul", "ennalta"]] },
+        { "id": "d10-2", "source": "ruuvi", "topic": "Johtuiko tallenneaukko viasta, murrosta vai suunnitellusta kamerahuollosta?", "text": "Normaali, ennalta ajastettu kamerahuolto. Käyttökatko löytyy huoltoaikataulusta. Tallenneaukkoon ei tarvita selitykseksi murtoa.", "searchTerms": [["kamera", "tallenne"], ["huolto", "ajast", "katko", "manipul", "saboto"]] },
+        { "id":"map-tekniikka-kamerahuolto","source":"tekniikka","topic":"Katson teknisen osaston kameroiden huoltoaikataulun. Oliko valvonnan katko suunniteltu vai manipuloitu?","text":"Katko 23.35–23.50 oli suunniteltu kaksi viikkoa etukäteen. Aikataulu selittää tallenneaukon.","searchTerms":[["kamera","valvonta"],["huolto","suunnitel","ajast","saboto","manipul","ennalta"]] }
+      ]
+    },
+    {
+      "day": 11, "title": "Hallin lattian tutkimustulokset",
+      "text": "Hallin takaseinän luona havaittiin tuoreet huoltovaunun pyöränjäljet. Ne päättyvät metalliselle huolto-ovelle.",
+      "clues": [
+        { "id": "d11-1", "source": "halli", "topic": "Tutkin hallin lattiaa, takaseinää tai huolto-oven edustaa. Onko siellä pyöränjälkiä? Mihin jäljet johtavat?", "text": "Takaseinän lähellä näkyy kaksi rinnakkaista, pölyttömähköä pyöränjälkeä. Ne ovat huoltovaunun jälkiä ja johtavat suurelle metalliselle huolto-ovelle.", "searchTerms": [["latti", "takasein", "seinien vier", "pyöränjäl", "huolto-ov"]] }
+      ]
+    },
+    {
+      "day": 12, "title": "Reen kulunvalvontaraportti",
+      "text": "Säilytyshallin ulko-ovi lukittiin klo 23.00 normaalin iltarutiinin mukaisesti. Kulunvalvonnassa ei näy, että sitä olisi avattu katoamishetkellä.",
+      "clues": [
+        { "id": "d12-1", "source": "arkisto", "topic": "Tarkistan hallin kulunvalvonnan tai ulko-oven lokin. Avattiinko etuovi tai lastausovi katoamishetkellä?", "text": "Ulko-ovi lukittiin klo 23.00. Katoamishetkeltä ei ole ulko-oven avausmerkintää.", "searchTerms": [["kulunvalvon", "oviloki", "ulko-ov", "etuoven lok"]] },
+        { "id":"map-halli-oviloki","source":"halli","topic":"Katson säilytyshallin ulko-oven kulkulokia. Milloin ulko-ovi lukittiin? Avattiinko lastausovi tai etuovi katoamishetkellä?","text":"Ulko-ovi lukittiin klo 23.00. Katoamishetkeltä ei ole ulko-oven avausmerkintää.","searchTerms":[["kulunvalvon","oviloki","ulko-ov","etuoven lok"]] }
+      ]
+    },
+    {
+      "day": 13, "title": "Korvatunturin henkilöstön pikkujoulukuva",
+      "text": "Henkilöstön pikkujoulukuvassa tontut peittävät lähes koko seinän. Heidän hattujensa välistä erottuu vanhan huoltosiiven ovimerkintöjä.",
+      "clues": [
+        { "id": "d13-1", "source": "arkisto", "topic": "Tutkin pikkujoulukuvaa, sen taustaa tai vanhan huoltosiiven ovimerkintöjä. Mitä kuvasta näkyy?", "text": "Pikkujoulukuvan taustalla näkyy vanhan huoltosiiven ovimerkintöjä. Siipi on jäänyt pois pelaajien yleiskartasta.", "searchTerms": [["pikkujouluku", "henkilöstökuv", "ovimerkin"]] }
+      ]
+    },
+    {
+      "day": 14, "title": "Hylätty turvallisuusraportti",
+      "text": "**Asianumero TUR-112/2026 · Hallinnollinen päätös**\nPäätös: Palautetaan valmisteluun.\nPerustelu: Kansilehti ei vastaa asiakirjastandardia.\nToimenpiteet: Ei toimenpiteitä.\nLiitteen 4 käsittely: Ei käsitelty.\nVaikutukset joulun turvallisuuteen: Ei arvioitu.\n*Vilho Viiksi, operatiivinen johtaja*\n\nJulkisesta kappaleesta puuttuu neljäs liite.",
+      "clues": [
+        { "id": "d14-1", "source": "arkisto", "topic": "Pyydän hylätyn turvallisuusraportin, TUR-112/2026:n tai julkisen kappaleen. Kuka palautti raportin ja miksi? Puuttuuko liite julkisesta versiosta?", "text": "Pihkan laatima TUR-112/2026 palautettiin 30.11. klo 20.40 Vilhon päätöksellä. Peruste oli kansilehti. Julkinen kopio mainitsee liitteen 4, mutta liite puuttuu siitä.", "searchTerms": [["turvallisuusraport", "tur112", "kansileh", "kansilehden"]] },
+        { "id": "d14-2", "source": "vilho", "topic": "Miksi palautit Pihkan turvallisuusraportin? Luitko liitteen? Miksi et reagoinut Ruuvin varoitukseen?", "text": "Palautin asiakirjan asianmukaisesti valmisteluun. Kansilehti ei vastannut standardia. En käsitellyt sen liitteitä aineellisesti.", "searchTerms": [["turvallisuusraport", "kansileh", "tur112", "liitteen"]] },
+        { "id":"map-turva-raportti","source":"turvallisuus","topic":"Pyydän turvallisuusosastolta raportin TUR-112/2026 julkista kappaletta. Miksi turvallisuusraportti palautettiin?","text":"Pihkan laatima TUR-112/2026 palautettiin 30.11. klo 20.40 Vilhon päätöksellä. Peruste oli kansilehti. Julkinen kopio mainitsee liitteen 4, mutta liite puuttuu siitä.","searchTerms":[["turvallisuusraport","tur112","kansileh","kansilehden"]] },
+        { "id":"map-toimisto-paatos","source":"toimisto","topic":"Etsin johtajan toimistosta TUR-112/2026:ta koskevan hallinnollisen päätöksen. Miksi turvallisuusraportti palautettiin kansilehden takia?","text":"Pihkan laatima TUR-112/2026 palautettiin 30.11. klo 20.40 Vilhon päätöksellä. Peruste oli kansilehti. Julkinen kopio mainitsee liitteen 4, mutta liite puuttuu siitä.","searchTerms":[["turvallisuusraport","tur112","kansileh","kansilehden"]] }
+      ]
+    },
+    {
+      "day": 15, "title": "Yövahdin korjattu lausunto",
+      "text": "Noki myöntää nukahtaneensa työpisteelleen noin klo 23.20 ja heränneensä noin klo 23.55. Ensimmäinen lausunto ei siis kuvaa kamerakatkon aikaa.",
+      "clues": [
+        { "id": "d15-1", "source": "noki", "topic": "Nukuitko työvuorossa? Mitä teit kamerakatkon aikana? Miksi et nähnyt reen siirtoa?", "text": "Pyydän, ettei tätä kirjata viralliseen pöytäkirjaan. Nukahdin ehkä klo 23.20 ja heräsin viittä vaille kaksitoista. En tiedä, mitä sinä aikana tapahtui.", "searchTerms": [["nuku", "nukah", "nukku", "unis", "silmät kiinni", "kamerakatko"]] },
+        { "id": "d15-2", "source": "arkisto", "topic": "Miten Nokin korjattu lausunto muuttaa epäilyttävän hahmon tulkintaa? Kuka hahmo oikeasti oli?", "text": "Noki nukkui katoamishetkellä. Hänen näkemänsä hahmo oli aiemmin pihalla harjoitusrekeä testannut Ruuvi.", "searchTerms": [["noki", "yövahti"], ["korjattu lausunto", "harjoitusre", "nukaht", "ruuvi"]] }
+      ]
+    },
+    {
+      "day": 16, "title": "Vanha huoltoratakartta",
+      "text": "Vanhassa ratakartassa näkyy säilytyshallista sisäinen kulkuyhteys vanhaan huoltosiipiin. Reitti kulkee huolto-oven kautta.",
+      "clues": [
+        { "id": "d16-1", "source": "halli", "topic": "Menen huolto-ovelle, avaan sen tai tutkin, mitä sen takana on. Johtaako sisältä reitti B-siipeen?", "text": "Oven takana kulkee vanha tavarankuljetusrata. Seinällä on haalistunut opaste: ”B-siipi – varastot ja raskaan kaluston huolto.” Rata vaikuttaa käyttökelpoiselta.", "searchTerms": [["huolto-ov", "metalliov", "huoltorat"], ["takan", "avaat", "avaan", "avaami", "takaa", "katson", "johtaa", "kulku", "reitti", "tutki"]] },
+        { "id": "d16-2", "source": "arkisto", "topic": "Pyydän vanhan huoltoratakartan. Onko hallista sisäistä kulkureittiä huoltosiipiin?", "text": "Vanhassa kartassa kulkee tavarankuljetusrata säilytyshallista suoraan vanhaan B-siipeen. Hallin ulko-ovea ei tarvita.", "searchTerms": [["huoltorata", "ratakart", "sisäinen reitti", "sisäinen kulkuyhteys"]] },
+        { "id": "d16-3", "source": "havu", "topic": "Tunnetko vanhan huoltoradan? Miten varastoihin pääsee hallin sisältä?", "text": "Vanha tavararata yhdistää hallin ja B-siiven. Julkinen kartta ei näytä kaikkia huoltoreittejä. Siksi säilytän vanhat kartat.", "searchTerms": [["huoltorat", "tavararat", "ratakart", "b-siipi", "b-siipe", "huoltosiip", "huoltosiiven"]] }
+      ]
+    },
+    {
+      "day": 17, "title": "Huoltovaunujen varauskirja",
+      "text": "Huoltovaunu HV-02 varattiin 30.11. klo 22.08 turvallisuusosaston siirtokokeeseen. Varaaja käytti tunnusta P-17.",
+      "clues": [
+        { "id": "d17-1", "source": "arkisto", "topic": "Katson huoltovaunujen varauskirjaa. Kuka tai mikä tunnus varasi HV-02:n katoamisyöksi ja mihin tarkoitukseen?", "text": "Varauskirjassa on merkintä 30.11. klo 22.08: HV-02, turvallisuusosaston siirtokoe, tunnus P-17.", "searchTerms": [["varauskir", "vaunun varau", "vaunua varat", "varasi vaunu", "varasi huoltovaun"]] },
+        { "id": "d17-2", "source": "pihka", "topic": "Miksi varasit huoltovaunun? Mikä oli siirtokokeen tarkoitus? Täytitkö lomakkeen HV-03?", "text": "Turvallisuusosasto tekee kaluston siirtokokeita. Varasin vaunun asianmukaisesti lomakkeella HV-03. En ymmärrä, miksi huolellinen lomakkeen täyttäminen olisi epäilyttävää.", "searchTerms": [["huoltovaun", "siirtokoke", "siirtokoe", "hv03", "hv02"]] },
+        { "id":"map-varastot-vaunu","source":"varastot","topic":"Pyydän varastojen huoltovaunujen varauskirjan. Kuka tai mikä tunnus varasi HV-02:n?","text":"Varauskirjassa on merkintä 30.11. klo 22.08: HV-02, turvallisuusosaston siirtokoe, tunnus P-17.","searchTerms":[["varauskir","vaunun varau","vaunua varat","varasi vaunu","varasi huoltovaun"]] }
+      ]
+    },
+    {
+      "day": 18, "title": "PORO 2.0:n testitulokset",
+      "text": "Simulaatioissa PORO 2.0 yritti toimittaa 41 000 lahjaa samaan vantaalaiseen kerrostaloon, valitsi Itämeren laskeutumispaikaksi, luokitteli 17 000 savupiippua liikenneympyröiksi ja ehdotti kaikkien lahjojen pudottamista Pohjanlahteen.",
+      "clues": [
+        { "id": "d18-1", "source": "arkisto", "topic": "Näytä PORO 2.0:n testitulokset tai simulaatioloki. Mitä virheitä ohjelma teki testeissä?", "text": "Testeissä PORO 2.0 sekoitti harjoitusosoitteet oikeisiin toimituksiin. Se ohjasi 41 000 lahjaa samaan kerrostaloon Vantaalla, valitsi Itämeren laskeutumispaikaksi, merkitsi 17 000 savupiippua liikenneympyröiksi ja ehdotti lahjakuorman pudottamista Pohjanlahteen.", "searchTerms": [["poro 2.0", "navigoin"], ["testi", "simulaat", "ohjelmistovirhe"]] },
+        { "id": "d18-2", "source": "vilho", "topic": "Milloin miehittämätön koelähtö oli ajoitettu? Oliko se peruttu ennen katoamista?", "text": "Automaattinen, miehittämätön koelähtö oli ajoitettu 1.12. kello 06.00. Se peruttiin vasta katoamisen tultua ilmi.", "searchTerms": [["koeläh", "miehittämätön", "miehittämätöntä", "automaattinen lähtö"]] },
+        { "id":"map-toimisto-koelahto","source":"toimisto","topic":"Katson johdon koelähdön aikataulua. Milloin miehittämätön koelähtö oli suunniteltu ja milloin se peruttiin?","text":"Automaattinen, miehittämätön koelähtö oli ajoitettu 1.12. kello 06.00. Se peruttiin vasta katoamisen tultua ilmi.","searchTerms":[["koeläh","miehittämätön","miehittämätöntä","automaattinen lähtö"]] }
+      ]
+    },
+    {
+      "day": 19, "title": "Henkilöstön käyttöoikeusluettelo",
+      "text": "Käyttöoikeusluettelo yhdistää tunnuksen P-17 turvallisuustarkastaja Pihka Pakkasvirtaan.",
+      "clues": [
+        { "id": "d19-1", "source": "arkisto", "topic": "Kenen tunnus P-17 on? Tarkistan henkilöstön käyttöoikeusluettelon tai varauskirjan tunnisteen.", "text": "P-17 on turvallisuustarkastaja Pihka Pakkasvirran tunnus.", "searchTerms": [["p-17", "käyttöoikeusluet", "henkilöstötunnus"]] }
+      ]
+    },
+    {
+      "day": 20, "title": "Vanha varastoluettelo",
+      "text": "Vanhan varastoluettelon B-04 oli raskaan kaluston säilytystila. Nykyisessä järjestelmässä se on käytöstä poistettu kesäkoristevarasto.",
+      "clues": [
+        { "id": "d20-1", "source": "arkisto", "topic": "Mikä tila B-04 on? Pyydän vanhan varastoluettelon tai vertaan käyttöluokituksia.", "text": "Vanha luettelo määrittelee B-04:n raskaan kaluston säilytystilaksi. Uudessa järjestelmässä se näkyy käytöstä poistettuna kesäkoristevarastona, joten se jäi tavallisen etsinnän ulkopuolelle.", "searchTerms": [["varastoluet", "b-04", "kesäkoristevaras"]] },
+        { "id": "d20-2", "source": "havu", "topic": "Mihin B-04:ää käytettiin ja miksi sitä ei etsitty? Mitä nykyinen varastoluettelo väittää?", "text": "B-04 on vanhassa huoltosiivessä. Ennen siellä pidettiin raskasta kalustoa. Uudessa luettelossa se on käytöstä poistettu kesäkoristevarasto, joten se jäi normaalin kierroksen ulkopuolelle.", "searchTerms": [["b-04", "kesäkoristevaras", "varastoluet"]] },
+        { "id": "d20-3", "source": "huoltosiipi", "topic": "Käyn varastossa B-04, avaan oven tai tutkin mitä siellä on. Tarkastan juuri B-04:n sisällön.", "text": "Käyt varastossa B-04. Sisällä on joulureki. Kyljen tunniste on JR-01.", "searchTerms": [["b-04"], ["tutki", "tarkas", "avaa", "katso", "käyn", "menen", "kävele", "löyty", "sisäl", "mitä siellä", "mitä sieltä", "mitä varastossa", "missä reki", "onko reki"]], "requiresSearch": true },
+        { "id":"map-varastot-b04-luettelo","source":"varastot","topic":"Katson vanhan varastoluettelon. Mihin tarkoitukseen tila B-04 on merkitty aiemmin ja nyt?","text":"Vanha luettelo määrittelee B-04:n raskaan kaluston säilytystilaksi. Uudessa järjestelmässä se näkyy käytöstä poistettuna kesäkoristevarastona, joten se jäi tavallisen etsinnän ulkopuolelle.","searchTerms":[["varastoluet","b-04","kesäkoristevaras"]] }
+      ]
+    },
+    {
+      "day": 21, "title": "Huoltovaunun tapahtumaloki",
+      "text": "**HV-02 · 30.11.2026**\n- 23.39: käyttäjä P-17 tunnistettu\n- 23.40: kuorma vastaanotettu, 342 kg\n- 23.41: lähtö säilytyshallista\n- 23.45: saapuminen B-04:ään\n- 23.46: kuorma poistettu\n- 23.47: siirtotehtävä päättynyt\n\nJR-01:n dokumentoitu omamassa on 342 kg.",
+      "clues": [
+        { "id": "d21-1", "source": "arkisto", "topic": "Tarkastan HV-02:n tapahtumalokin tai kuorman. Milloin ja minne vaunu kulki, kuka sen käynnisti ja paljonko kuorma painoi?", "text": "HV-02 tunnisti P-17:n klo 23.39 ja punnitsi kuormaksi 342 kg klo 23.40. Vaunu lähti säilytyshallista klo 23.41 ja saapui B-04:ään klo 23.45. Kuorma purettiin klo 23.46 ja tehtävä sulkeutui klo 23.47. Reen omamassa on 342 kg.", "searchTerms": [["tapahtumalok", "kuormalok", "reittilok", "siirtolok"]] }
+      ]
+    },
+    {
+      "day": 22, "title": "Turvallisuusraportin liite 4",
+      "text": "Alkuperäisen TUR-112/2026:n liite 4 on Pihkan turvallisuusselvitys PORO 2.0:n vakavista navigointivirheistä. Se varoitti miehittämättömän koelähdön riskistä. Pihkalla ei ollut oikeuksia perua ajoitettua lähtöä.",
+      "clues": [
+        { "id": "d22-1", "source": "arkisto", "topic": "Pyydän nähdä nimenomaan alkuperäisen liitteen 4 tai neljännen liitteen. Mikä oli halliin jätetyssä viestissä mainitun liitteen 4 sisältö?", "text": "Arkiston alkuperäiskappaleessa liite 4 on Pihkan hyllytetty turvallisuusselvitys PORO 2.0:n vakavista navigointivirheistä. Se varoittaa 1.12. klo 06.00 ohjelmoidusta miehittämättömästä koelähdöstä.", "searchTerms": [["liite 4", "liitteen 4", "liitettä 4", "liitteessä 4", "neljännen liitt", "neljäs liite"], ["alkuperäi", "näytä", "haluan nähdä", "pyydän", "sisält", "arkistokapp", "mitä liitteessä", "mikä liite"]] },
+        { "id": "d22-2", "source": "pihka", "topic": "Mitä liitteessä 4 varoitit? Miksi et itse peruuttanut automaattista koelähtöä?", "text": "Liitteessä varoitin ohjelmistovirheestä. Lähetin selvityksen johdolle. Minulla ei ollut järjestelmäoikeuksia peruuttaa kuuden koelähtöä.", "searchTerms": [["liitteen 4", "liite 4", "liitteessä 4", "neljäs liite", "neljännessä liitteessä", "peruuttaa", "perunut"]] }
+      ]
+    },
+    {
+      "day": 23, "title": "Johdon kriisikokous",
+      "text": "Johto kuulee yhteisön päätelmiä. Kirjoittakaa pelikanavalle, kuka vei reen, mitä reittiä ja millä välineellä se siirrettiin, missä se on, miksi se vietiin ja mitä liite 4 osoittaa. Viitatkaa todisteisiin. Voitte vielä kuulustella epäiltyjä ennen aaton loppuratkaisua.",
+      "clues": [
+        { "id": "d23-1", "source": "pihka", "topic": "Esitän Pihkalle todisteet: 342 kilon kuorma kulki huoltovaunulla säilytyshallista B-04:ään. Reen paino täsmää. Miten selität lokin ja siirron?", "text": "*Pihka vaikenee ja laskee kynänsä pöydälle.* Oletteko lukeneet liitteen 4? Siirsin reen. En voinut antaa sen lähteä. Ymmärrättekö, mitä siitä olisi voinut seurata?", "searchTerms": [["342"], ["b-04"], ["loki", "vaunu", "siirt"]], "requiresSearch": true }
+      ]
+    },
+    {
+      "day": 24, "title": "Mysteerin loppuratkaisu",
+      "text": "**Korvatunturin tutkintaraportti**\nTurvallisuustarkastaja Pihka Pakkasvirta siirsi reen yksin estääkseen miehittämättömän koelähdön 1.12. klo 06.00. PORO 2.0 sekoitti harjoitusosoitteet oikeisiin lahjatoimituksiin. Pihka varoitti siitä TUR-112/2026:n liitteessä 4. Vilho palautti raportin kansilehden vuoksi. Pihka ei voinut itse perua lähtöä.\n\n30.11. klo 22.08 Pihka varasi vaunun HV-02 tunnuksella P-17. Hän hyödynsi klo 23.35–23.50 ajastettua kamerahuoltoa. Vaunu kuljetti 342-kiloisen JR-01:n sisäistä huoltorataa pitkin säilytyshallista B-04:ään. Ulko-ovi pysyi lukossa. Pihka palasi oikoreittiä ja jätti nimettömän viestin klo 23.47. Noki havaitsi katoamisen klo 00.05, ja koelähtö peruttiin.\n\nNokin muki jäi halliin jo klo 22.25. Lumijäljet syntyivät Ruuvin harjoitusreestä klo 22.30. Kaneli oli siirron aikana etäkokouksessa. Kadonneet piparkakut Havu siirsi taukotilaan jouluyllätykseksi.\n\nReki palautettiin ja PORO 2.0 korjattiin ennen lähtöä. Liite 4 luettiin kokonaan, vaikka kansilehden käsittely jatkuu.",
+      "clues": []
+    }
+  ],
+  "evidence": [
+    {
+      "title": "Katoamispaikka ja ensihavainnot",
+      "facts": [
+        { "id":"detail-sivu-nauha-halli","kind":"havainto","text":"Hallin ulkopuolen naulakossa roikkuu katkennut sininen kangasnauha. Sen paperilapussa lukee T-03. Nauha ei ole hallin ovessa kiinni.","from":["sivu-nauha-halli"] },
+        { "id":"detail-sivu-nauha-pihka","kind":"henkilön lausunto","text":"Pihka tarkasti sinisen T-03-nauhan. Se ei ole viraston käyttämä turvasinetti eikä kulkutunniste.","from":["sivu-nauha-pihka"] },
+        { "id":"detail-sivu-nauha-havu","kind":"henkilön lausunto","text":"Havu tunnistaa T-03-lapun taukotilan verhojen korjauserästä. Sinisellä nauhalla sidottu kangaspino odotti noutoa hallin ulkopuolen naulakossa.","from":["sivu-nauha-havu"] },
+        { "id":"detail-sivu-nauha-arkisto","kind":"asiakirjatieto","text":"Taukotilan tekstiililistan rivi T-03 koskee verhojen korjauserää. Rivi ei kuulu reen tai hallin kulunvalvonnan luetteloon.","from":["sivu-nauha-arkisto"] },
+        { "id": "h01", "kind": "havainto", "text": "Noki havaitsi reen kadonneen rutiinitarkastuksessa klo 00.05.", "from": ["d01-1", "d01-7", "basic-noki-saw", "basic-noki-heard"], "when": "1.12. klo 00.05" },
+        { "id": "h60", "kind": "henkilön lausunto", "text": "Noki kertoo olleensa yövuorossa katoamisyönä.", "from": ["d01-7"], "when": "katoamisyönä" },
+        { "id":"h02","kind":"havainto","text":"Porot ja Rudolf ovat tallella.","from":["d01-1","map-porotalli-lasku"] },
+        { "id": "h03", "kind": "havainto", "text": "Hallista löytyi nimetön viesti: ”Joulu ei ala ennen kuin joku lukee liitteen 4.”", "from": ["d01-1", "d01-3"] },
+        { "id": "h04", "kind": "havainto", "text": "Hallin ulko-ovessa ei näy murtojälkiä.", "from": ["d01-3"] },
+        { "id": "h05", "kind": "havainto", "text": "Hallista löytyi tyhjä glögimuki.", "from": ["d01-3"] },
+        { "id": "h06", "kind": "havainto", "text": "Glögimuki kuuluu Nokille.", "from": ["d02-1", "d02-2"] },
+        { "id": "h07", "kind": "asiakirjatieto", "text": "Mukin pohjassa ovat nimikirjaimet N.N.", "from": ["d02-1"] },
+        { "id": "h08", "kind": "henkilön lausunto", "text": "Nokin mukaan hän kävi hallissa klo 22.25 ja unohti mukinsa sinne.", "from": ["d02-2"], "when": "30.11. klo 22.25" },
+        { "id": "h09", "kind": "tutkintavinkki", "text": "Arkisto neuvoo aloittamaan mukista, viestistä ja Nokin kuulustelusta.", "from": ["d01-2"] }
+      ]
+    },
+    {
+      "title": "Aikajana, kamerat ja jäljet",
+      "facts": [
+        { "id":"detail-sivu-valo-noki","kind":"epävarma lausunto","text":"Noki huomasi pihalta pari punaista välähdystä hieman ennen klo 23.00. Hän ei pystynyt näkökulmastaan erottamaan, mistä valo tuli.","from":["sivu-valo-noki"],"when":"30.11. hieman ennen klo 23.00" },
+        { "id":"detail-sivu-valo-halli","kind":"havainto","text":"Pihan puolelta näkyy teknisen osaston sivuikkuna. Ikkuna on eri seinällä kuin reen hallin kulkuovi.","from":["sivu-valo-halli"] },
+        { "id":"detail-sivu-valo-ruuvi","kind":"henkilön lausunto","text":"Ruuvi testasi punaista paristokäyttöistä työvaloa omalla huoltopöydällään hieman ennen klo 23.00. Pöydän vierestä valo näkyi sivuikkunan kautta pihalle. Valo ei kuulunut hallin valvontajärjestelmään.","from":["sivu-valo-ruuvi"],"when":"30.11. hieman ennen klo 23.00" },
+        { "id":"detail-sivu-valo-arkisto","kind":"asiakirjatieto","text":"Työvälinelapun merkintä klo 22.54 koskee paristokäyttöisen punaisen työvalon testausta teknisen osaston pöydällä.","from":["sivu-valo-arkisto"],"when":"30.11. klo 22.54" },
+        { "id":"detail-sivu-kello-noki","kind":"epävarma lausunto","text":"Noki kuuli noin klo 23.12 sivukäytävältä kaksi kellon kilahdusta. Hän ei nähnyt soittajaa eikä osaa yhdistää ääntä tiettyyn oveen.","from":["sivu-kello-noki"],"when":"30.11. noin klo 23.12" },
+        { "id":"detail-sivu-kello-kaneli","kind":"henkilön lausunto","text":"Kaneli tietää, että henkilöstökuoro harjoitteli sivukäytävän päässä laulun aloituksia noin klo 23.10. He käyttivät messinkikelloa aloitusmerkkinä.","from":["sivu-kello-kaneli"],"when":"30.11. noin klo 23.10" },
+        { "id":"detail-sivu-kello-arkisto","kind":"asiakirjatieto","text":"Kuoron harjoituslistassa aloitusmerkin kokeilu on kirjattu sivukäytävän harjoitushuoneessa klo 23.12. Soittovuoroja ei merkitty.","from":["sivu-kello-arkisto"],"when":"30.11. klo 23.12" },
+        { "id": "h10", "kind": "havainto", "text": "Pihalla näkyy kaksi rinnakkaista jalaksenjälkeä.", "from": ["d03-1"] },
+        { "id": "h11", "kind": "asiakirjatieto", "text": "Pihan jälkien väli on 90 cm.", "from": ["d07-1"] },
+        { "id":"h12","kind":"havainto","text":"JR-01:n jalasten väli on 180 cm.","from":["d07-1","d07-2","map-tekniikka-piirustus"] },
+        { "id": "h13", "kind": "henkilön lausunto", "text": "Ruuvi kertoo testanneensa pientä harjoitusrekeä pihalla klo 22.30. Sen jalasten väli on 90 cm.", "from": ["d07-3"], "when": "30.11. klo 22.30" },
+        { "id":"h14","kind":"asiakirjatieto","text":"Hallin ulko-ovi lukittiin klo 23.00. Katoamishetkeltä ei ole avausmerkintää.","from":["d12-1","map-halli-oviloki"] },
+        { "id":"h15","kind":"asiakirjatieto","text":"Valvontatallenteessa on aukko klo 23.35–23.50.","from":["d04-1","d10-1","map-tekniikka-kamerahuolto","map-turva-kamera"] },
+        { "id":"h16","kind":"havainto","text":"Tallenneaukon selittää ajastettu kamerahuolto.","from":["d10-1","d10-2","map-tekniikka-kamerahuolto"],"when":"katoamisyönä" },
+        { "id":"h17","kind":"asiakirjatieto","text":"Kamerahuolto oli suunniteltu kaksi viikkoa etukäteen.","from":["d10-1","map-tekniikka-kamerahuolto"] }
+      ]
+    },
+    {
+      "title": "Huoltoreitti, vaunu ja varastot",
+      "facts": [
+        { "id": "h18", "kind": "havainto", "text": "Vanhan huoltosiiven olemassaolosta ja varastoista on havaintoja, joita julkinen kartta ei erittele.", "from": ["d01-10", "d13-1"] },
+        { "id": "h19", "kind": "asiakirjatieto", "text": "Pikkujoulukuvan taustalla näkyy vanhan huoltosiiven ovimerkintöjä.", "from": ["d13-1"] },
+        { "id": "h20", "kind": "havainto", "text": "Hallin takaseinän pölyssä näkyvät tuoreet pyöränjäljet johtavat metalliselle huolto-ovelle.", "from": ["d11-1"] },
+        { "id": "h21", "kind": "havainto", "text": "Vanha tavarankuljetusrata yhdistää hallin ja B-siiven.", "from": ["d16-1", "d16-2", "d16-3"] },
+        { "id": "h22", "kind": "havainto", "text": "Huolto-oven takana on haalistunut B-siiven opaste. Rata vaikuttaa käyttökelpoiselta.", "from": ["d16-1"] },
+        { "id": "h23", "kind": "havainto", "text": "Säilytyshallista pääsee B-siipeen sisäreittiä käyttämättä hallin ulko-ovea.", "from": ["d16-2"] },
+        { "id":"h24","kind":"asiakirjatieto","text":"B-04 oli raskaan kaluston varasto. Uusi luettelo näyttää sen käytöstä poistettuna kesäkoristevarastona, joten se jäi normaalin etsinnän ulkopuolelle.","from":["d20-1","d20-2","map-varastot-b04-luettelo"] },
+        { "id": "h25", "kind": "henkilön lausunto", "text": "Havun mukaan B-04 sijaitsee vanhassa huoltosiivessä.", "from": ["d20-2"] },
+        { "id": "h26", "kind": "havainto", "text": "JR-01 löytyi varastosta B-04. Kyljen tunniste täsmää.", "from": ["d20-3"] },
+        { "id":"h27","kind":"asiakirjatieto","text":"HV-02 varattiin turvallisuusosaston siirtokokeeseen 30.11. klo 22.08 tunnuksella P-17.","from":["d17-1","map-varastot-vaunu"] },
+        { "id": "h28", "kind": "henkilön lausunto", "text": "Pihka kertoo varanneensa vaunun turvallisuusosaston siirtokokeeseen lomakkeella HV-03.", "from": ["d17-2"], "when": "ennen katoamista" },
+        { "id": "h29", "kind": "asiakirjatieto", "text": "P-17 on Pihka Pakkasvirran tunnus.", "from": ["d19-1"] },
+        { "id":"h30","kind":"havainto","text":"JR-01:n omamassa on 342 kg.","from":["d07-2","d21-1","map-tekniikka-piirustus"] },
+        { "id": "h31", "kind": "asiakirjatieto", "text": "HV-02:n lokissa P-17 tunnistettiin klo 23.39 ja kuormaksi punnittiin 342 kg klo 23.40. Vaunu lähti hallista klo 23.41 ja saapui B-04:ään klo 23.45. Kuorma purettiin klo 23.46 ja tehtävä sulkeutui klo 23.47.", "from": ["d21-1"] }
+      ]
+    },
+    {
+      "title": "PORO 2.0, koelähtö ja liite 4",
+      "facts": [
+        { "id": "h32", "kind": "asiakirjatieto", "text": "PORO 2.0 sekoitti harjoitusosoitteet oikeisiin lahjatoimituksiin.", "from": ["d08-1", "d18-1"] },
+        { "id": "h33", "kind": "asiakirjatieto", "text": "PORO 2.0 otettiin käyttöön marraskuussa.", "from": ["d08-1"], "when": "marraskuu" },
+        { "id":"h34","kind":"havainto","text":"Ruuvi pyysi Vilhoa lykkäämään koelähtöä.","from":["d08-1","d08-2","map-tekniikka-sahkoposti"],"when":"ennen suunniteltua koelähtöä" },
+        { "id":"h35","kind":"asiakirjatieto","text":"Ruuvin sähköposti 28.11. klo 14.52 varoitti, että järjestelmä sekoittaa savupiiput ja liikenneympyrät.","from":["d08-2","map-tekniikka-sahkoposti"] },
+        { "id": "h36", "kind": "asiakirjatieto", "text": "Testeissä 41 000 lahjaa ohjautui samaan vantaalaiseen kerrostaloon, Itämeri valikoitui laskeutumispaikaksi ja 17 000 savupiippua merkittiin liikenneympyröiksi. Järjestelmä ehdotti myös kuorman pudottamista Pohjanlahteen.", "from": ["d18-1"] },
+        { "id":"h37","kind":"havainto","text":"Miehittämätön koelähtö oli ohjelmoitu 1.12. klo 06.00.","from":["d18-2","d22-1","map-toimisto-koelahto"],"when":"1.12. klo 06.00" },
+        { "id":"h38","kind":"henkilön lausunto","text":"Vilholla on tieto, että koelähtö peruttiin vasta katoamisen jälkeen.","from":["d18-2","map-toimisto-koelahto"],"when":"katoamisen jälkeen" },
+        { "id":"h39","kind":"henkilön lausunto","text":"Vilho palautti Pihkan turvallisuusraportin kansilehden vuoksi.","from":["d14-1","d14-2","map-turva-raportti","map-toimisto-paatos"],"when":"ennen katoamista" },
+        { "id":"h40","kind":"asiakirjatieto","text":"Raportti TUR-112/2026 palautettiin 30.11. klo 20.40. Julkisesta versiosta puuttuu raportissa mainittu liite 4.","from":["d14-1","map-turva-raportti","map-toimisto-paatos"] },
+        { "id": "h41", "kind": "henkilön lausunto", "text": "Vilho sanoo, ettei käsitellyt liitteitä sisällöllisesti.", "from": ["d14-2"] },
+        { "id": "h42", "kind": "havainto", "text": "Liitteessä 4 Pihka varoitti PORO 2.0:n navigointivirheestä.", "from": ["d22-1", "d22-2"], "when": "ennen suunniteltua koelähtöä" },
+        { "id": "h43", "kind": "asiakirjatieto", "text": "Liitteen arkistokappale varoittaa ajoitetun miehittämättömän koelähdön vaarasta.", "from": ["d22-1"] },
+        { "id": "h44", "kind": "henkilön lausunto", "text": "Pihka sanoo lähettäneensä selvityksen johdolle. Hänellä ei ollut oikeutta peruuttaa koelähtöä.", "from": ["d22-2"], "when": "ennen suunniteltua koelähtöä" },
+        { "id": "h45", "kind": "henkilön lausunto", "text": "Pihka myöntää siirtäneensä reen, koska ei voinut antaa sen lähteä. Hän viittaa liitteeseen 4.", "from": ["d23-1"], "when": "reen katoamisen aikaan" }
+      ]
+    },
+    {
+      "title": "Lausunnot ja sivuhavainnot",
+      "facts": [
+        { "id":"detail-sivu-kello-havu","kind":"henkilön lausunto","text":"Havu luovutti pienen messinkikellon henkilöstökuorolle ennen harjoituksia. Kello oli taukotilan väline, jolla ei ollut rekivaraston laitetunnusta.","from":["sivu-kello-havu"],"when":"ennen kuoron harjoitusta 30.11." },
+        { "id":"detail-sivu-kuori-arkisto","kind":"havainto","text":"Johdon ilmoitustaululla on sinetöity kirjekuori, jossa lukee ”Avataan 2.12. Äänestyksen tulos”. Kuori ei kerro, mistä äänestettiin.","from":["sivu-kuori-arkisto","map-toimisto-kuori"] },
+        { "id":"detail-sivu-kuori-kaneli","kind":"henkilön lausunto","text":"Kaneli keräsi taukotilan jälkiruokaäänestyksen äänet. Vaihtoehdot olivat kaakao ja riisipuuro. Henkilöstö sopi, että tulos julkistetaan 2.12.","from":["sivu-kuori-kaneli"] },
+        { "id":"detail-sivu-kuori-vilho","kind":"henkilön lausunto","text":"Vilho vahvistaa panneensa kuoreen henkilöstön jälkiruokaäänestyksen tuloslapun. Kuori suljettiin etukäteen sovittuun tulosten julkistukseen asti.","from":["sivu-kuori-vilho"] },
+        { "id":"detail-sivu-kuori-pihka","kind":"henkilön lausunto","text":"Pihka ei tunnista ilmoitustaulun kirjekuoren leimaa turvallisuusasiakirjojen merkinnäksi. Kuoren leimassa on kahvikuppi.","from":["sivu-kuori-pihka"] },
+        { "id": "h46", "kind": "epävarma lausunto", "text": "Noki kertoi ensimmäisessä lausunnossaan nähneensä hahmon hallin suunnalla. Hän ei tunnistanut hahmoa eikä ole varma kellonajasta.", "from": ["d06-1"], "when": "katoamisyönä, kellonaika epävarma" },
+        { "id": "h47", "kind": "havainto", "text": "Noki oli työvuorossa, mutta nukkui osan yöstä.", "from": ["d15-1", "d15-2"], "when": "katoamisyönä" },
+        { "id": "h48", "kind": "epävarma lausunto", "text": "Nokin arvion mukaan hän nukahti noin klo 23.20 ja heräsi noin klo 23.55. Hän ei tiedä, mitä välissä tapahtui.", "from": ["d15-1"], "when": "30.11. noin klo 23.20–23.55" },
+        { "id": "h49", "kind": "epävarma lausunto", "text": "Ruuvin arvion mukaan Nokin näkemä hahmo saattoi olla Ruuvi itse.", "from": ["d07-3"], "when": "katoamisyönä, kellonaika epävarma" },
+        { "id": "h50", "kind": "asiakirjatieto", "text": "Arkiston mukaan Nokin näkemä hahmo oli Ruuvi, joka oli testannut pihalla harjoitusrekeä.", "from": ["d15-2"] },
+        { "id": "h51", "kind": "henkilön lausunto", "text": "Ruuvi sanoo pääsevänsä halliin ja sen järjestelmiin.", "from": ["d01-4"] },
+        { "id": "h52", "kind": "henkilön lausunto", "text": "Pihka kertoo kirjaavansa turvallisuuspoikkeamat ja raportoivansa johdolle. Hän mainitsee puuttuvan lomakkeen K-19B.", "from": ["d01-5"] },
+        { "id": "h53", "kind": "henkilön lausunto", "text": "Kaneli edustaa henkilöstöä ja kannattaa kolmatta piparkakkutaukoa.", "from": ["d01-6", "d05-1"] },
+        { "id": "h54", "kind": "henkilön lausunto", "text": "Kanelin mukaan työtaistelun muut vaatimukset koskivat yötyölisää, laulamisesta kieltäytymistä ja tonttulakin pesua.", "from": ["d05-1"] },
+        { "id": "h55", "kind": "henkilön lausunto", "text": "Kaneli kertoo olleensa katoamisen aikaan liiton etäkokouksessa. Osallistujat voivat hänen mukaansa vahvistaa läsnäolon.", "from": ["d05-2"], "when": "reen katoamisen aikaan" },
+        { "id": "h56", "kind": "henkilön lausunto", "text": "Havu vastaa varastoista ja luetteloista.", "from": ["d01-8"] },
+        { "id":"h57","kind":"havainto","text":"Kirjanpidossa on 36 laatikon poikkeama piparkakuissa. Siirtoa ei kirjattu.","from":["d09-1","d09-2","map-varastot-piparkakkukirja"] },
+        { "id": "h58", "kind": "henkilön lausunto", "text": "Havu kertoo siirtäneensä kaikki 36 laatikkoa taukotilaan jouluyllätykseksi.", "from": ["d09-2"], "when": "ajankohta ei tiedossa" },
+        { "id": "h59", "kind": "henkilön lausunto", "text": "Vilho kuvailee katoamista aikataulupoikkeamaksi ja painottaa vuosittaista tulostavoitetta.", "from": ["d01-9"] }
+      ]
+    },
+    {
+      "title": "Hahmojen perustiedot",
+      "facts": [
+        { "id": "profile-ruuvi-where", "kind": "henkilön lausunto", "text": "Ruuvi vietti osan katoamisillasta teknisen osaston työtiloissa kaluston parissa.", "from": ["basic-ruuvi-where"], "when": "katoamisiltana" },
+        { "id": "profile-ruuvi-saw", "kind": "henkilön lausunto", "text": "Ruuvi ei nähnyt itse reen siirtämistä.", "from": ["basic-ruuvi-saw"], "when": "reen katoamisen aikaan" },
+        { "id": "profile-ruuvi-next", "kind": "henkilön lausunto", "text": "Saatuaan tiedon katoamisesta Ruuvi selvitti, mistä tutkijat voivat pyytää hallia ja rekeä koskevia teknisiä tietoja.", "from": ["basic-ruuvi-next"], "when": "katoamisilmoituksen jälkeen" },
+        { "id": "profile-ruuvi-heard", "kind": "henkilön lausunto", "text": "Ruuvi kuuli katoamisesta henkilöstöltä yövuoron ilmoituksen jälkeen.", "from": ["basic-ruuvi-heard"], "when": "katoamisilmoituksen jälkeen" },
+        { "id": "profile-ruuvi-help", "kind": "henkilön lausunto", "text": "Ruuvi voi auttaa tulkitsemaan rekikaluston mittoja ja selittää, millaisia tietoja hallin teknisistä järjestelmistä voi saada.", "from": ["basic-ruuvi-help"] },
+        { "id": "profile-pihka-where", "kind": "henkilön lausunto", "text": "Pihka kävi katoamisiltana turvallisuusosaston työtiloissa.", "from": ["basic-pihka-where"], "when": "katoamisiltana" },
+        { "id": "profile-pihka-saw", "kind": "henkilön lausunto", "text": "Pihka näki hallissa reen tyhjän säilytyspaikan katoamisilmoituksen jälkeen.", "from": ["basic-pihka-saw"], "when": "katoamisilmoituksen jälkeen" },
+        { "id": "profile-pihka-next", "kind": "henkilön lausunto", "text": "Ilmoituksen jälkeen Pihka ryhtyi kirjaamaan hallia koskevia havaintoja turvallisuusselvitystä varten.", "from": ["basic-pihka-next"], "when": "katoamisilmoituksen jälkeen" },
+        { "id": "profile-pihka-heard", "kind": "henkilön lausunto", "text": "Yövuoron virallinen katoamisilmoitus välitettiin Pihkalle turvallisuustarkastajan tehtävän vuoksi.", "from": ["basic-pihka-heard"], "when": "katoamisilmoituksen jälkeen" },
+        { "id": "profile-pihka-help", "kind": "henkilön lausunto", "text": "Pihka voi selittää, miten turvallisuushavainnot kirjataan ja mistä selvityksiä voi pyytää.", "from": ["basic-pihka-help"] },
+        { "id": "profile-pihka-access", "kind": "henkilön lausunto", "text": "Pihka voi käydä hallissa työtehtäviin kuuluvilla turvallisuustarkastuksilla.", "from": ["basic-pihka-access"] },
+        { "id": "profile-kaneli-saw", "kind": "henkilön lausunto", "text": "Kaneli ei nähnyt henkilökohtaisesti, mitä hallissa tapahtui katoamishetkellä.", "from": ["basic-kaneli-saw"], "when": "reen katoamisen aikaan" },
+        { "id": "profile-kaneli-next", "kind": "henkilön lausunto", "text": "Kuultuaan katoamisesta Kaneli selvitti liiton väeltä, mitä henkilöstölle oli kerrottu ja tarvitsiko joku apua.", "from": ["basic-kaneli-next"], "when": "katoamisilmoituksen jälkeen" },
+        { "id": "profile-kaneli-heard", "kind": "henkilön lausunto", "text": "Kaneli kuuli katoamisesta henkilöstölle välitetystä ilmoituksesta.", "from": ["basic-kaneli-heard"], "when": "katoamisilmoituksen jälkeen" },
+        { "id": "profile-kaneli-help", "kind": "henkilön lausunto", "text": "Kaneli voi kertoa henkilöstön ja liiton asioista sekä auttaa selvittämään oman liittonsa tilaisuuksien osallistujia.", "from": ["basic-kaneli-help"] },
+        { "id": "profile-kaneli-access", "kind": "henkilön lausunto", "text": "Luottamusmiehen tehtävä ei itsessään anna Kanelille teknisiä käyttöoikeuksia halliin.", "from": ["basic-kaneli-access"] },
+        { "id": "profile-noki-next", "kind": "henkilön lausunto", "text": "Kun Noki havaitsi reen kadonneen, hän ilmoitti siitä vuoron vastuuhenkilölle.", "from": ["basic-noki-next"], "when": "havaittuaan katoamisen" },
+        { "id": "profile-noki-help", "kind": "henkilön lausunto", "text": "Noki voi kertoa omista tarkastuskierroksistaan ja siitä, mitä hän havaitsi hallissa.", "from": ["basic-noki-help"] },
+        { "id": "profile-noki-access", "kind": "henkilön lausunto", "text": "Noki voi työvuorossaan käydä hallissa tekemässä rutiinitarkastuksia.", "from": ["basic-noki-access"] },
+        { "id": "profile-havu-where", "kind": "henkilön lausunto", "text": "Havu työskenteli osan katoamisillasta varasto-osaston tiloissa luetteloiden parissa.", "from": ["basic-havu-where"], "when": "katoamisiltana" },
+        { "id": "profile-havu-saw", "kind": "henkilön lausunto", "text": "Havulla ei ollut omaa näköhavaintoa reen siirtämisestä.", "from": ["basic-havu-saw"], "when": "reen katoamisen aikaan" },
+        { "id": "profile-havu-next", "kind": "henkilön lausunto", "text": "Katoamisilmoituksen jälkeen Havu alkoi vertailla varastoluetteloita mahdollisten säilytyspaikkojen selvittämiseksi.", "from": ["basic-havu-next"], "when": "katoamisilmoituksen jälkeen" },
+        { "id": "profile-havu-heard", "kind": "henkilön lausunto", "text": "Havu sai tiedon katoamisesta, kun varasto-osastoa pyydettiin selvittämään mahdollisia säilytyspaikkoja.", "from": ["basic-havu-heard"], "when": "katoamisilmoituksen jälkeen" },
+        { "id": "profile-havu-help", "kind": "henkilön lausunto", "text": "Havu voi auttaa tulkitsemaan vanhoja ja uusia varastoluetteloita sekä tilojen käyttötarkoituksia.", "from": ["basic-havu-help"] },
+        { "id": "profile-havu-access", "kind": "henkilön lausunto", "text": "Havun tavallinen työalue on varastot. Hän ei vastaa reen säilytyshallin teknisistä käyttöoikeuksista.", "from": ["basic-havu-access"] },
+        { "id": "profile-vilho-where", "kind": "henkilön lausunto", "text": "Vilho oli osan katoamisillasta johdon työtiloissa hoitamassa operatiivisia asioita.", "from": ["basic-vilho-where"], "when": "katoamisiltana" },
+        { "id": "profile-vilho-saw", "kind": "henkilön lausunto", "text": "Vilho ei ollut reen siirron silminnäkijä. Hänen tietonsa katoamisesta perustuu ilmoitukseen.", "from": ["basic-vilho-saw"], "when": "katoamisilmoituksen jälkeen" },
+        { "id": "profile-vilho-next", "kind": "henkilön lausunto", "text": "Katoamisilmoituksen saatuaan Vilho käynnisti sisäisen selvityksen ja pyysi välittämään havainnot tutkinnalle.", "from": ["basic-vilho-next"], "when": "katoamisilmoituksen jälkeen" },
+        { "id": "profile-vilho-heard", "kind": "henkilön lausunto", "text": "Yövuoron katoamisilmoitus välitettiin johdolle, ja sitä kautta Vilho sai tiedon.", "from": ["basic-vilho-heard"], "when": "katoamisilmoituksen jälkeen" },
+        { "id": "profile-vilho-help", "kind": "henkilön lausunto", "text": "Vilho voi kertoa johdon tekemistä päätöksistä ja siitä, mistä niitä koskevat asiakirjat voi pyytää.", "from": ["basic-vilho-help"] },
+        { "id": "profile-vilho-access", "kind": "henkilön lausunto", "text": "Vilho johtaa toimintaa. Hallin teknisistä käyttöoikeuksista hän ohjaa kysymään tekniseltä osastolta.", "from": ["basic-vilho-access"] }
+      ]
+    },
+    {
+      "title": "Arki ja työpisteet",
+      "facts": [
+        { "id":"detail-arki-ruuvi-tyokalut","kind":"henkilön lausunto","text":"Ruuvi pitää työpöydällään pientä ruuvimeisselisarjaa ja merkitsee omat työkalunsa violetilla teipillä, jotta ne löytyvät yhteiseltä huoltopöydältä.","from":["arki-ruuvi-tyokalut"] },
+        { "id":"detail-arki-ruuvi-kuuntelu","kind":"henkilön lausunto","text":"Teknisen osaston työpisteellä on vanha radio, mutta Ruuvi kytkee sen pois päältä mittausten ajaksi, jotta työpisteellä on rauhallista.","from":["arki-ruuvi-kuuntelu"] },
+        { "id":"detail-arki-pihka-vihko","kind":"henkilön lausunto","text":"Pihka tekee alustavat muistiinpanot ruutuvihkoon. Hän käyttää vihreää kynää, kun tarkistuskohta on kunnossa, ja lyijykynää, kun kohta on vielä auki.","from":["arki-pihka-vihko"] },
+        { "id":"detail-arki-pihka-lounas","kind":"henkilön lausunto","text":"Pihka käy yleensä taukohuoneessa ennen yhteistä lounasaikaa ja lukee samalla päivän sääennusteen. Kyse on tavasta, ei katoamisillan tapahtumasta.","from":["arki-pihka-lounas"] },
+        { "id":"detail-arki-kaneli-kokoukset","kind":"henkilön lausunto","text":"Liiton tavallisissa kokouksissa pöytäkirjanpitäjä vaihtuu vuorotellen. Kaneli pitää työjärjestyksen usein paperilla, koska haluaa voida vetää valmiit kohdat yli.","from":["arki-kaneli-kokoukset"] },
+        { "id":"detail-arki-kaneli-leivonta","kind":"henkilön lausunto","text":"Kaneli syö mieluiten ohuita sydänpiparkakkuja sellaisenaan. Kuorrutteen hän jättää mielellään niille, joiden mielestä tauolla pitää tehdä lisää töitä.","from":["arki-kaneli-leivonta"] },
+        { "id":"detail-arki-noki-taukotakki","kind":"henkilön lausunto","text":"Nokin tummansinisessä työtakissa on ommeltu heijastin selkämyksessä. Tauolla hän laskee takin yleensä pukuhuoneen naulaan.","from":["arki-noki-taukotakki"] },
+        { "id":"detail-arki-noki-peliajanviete","kind":"henkilön lausunto","text":"Noki tekee tauoilla ristikoita. Hän suosii lyhyitä, koska pitkien ristikoiden vieressä olevat pienet numerot ovat hankalia lukea hämärässä.","from":["arki-noki-peliajanviete"] },
+        { "id":"detail-arki-havu-luettelo","kind":"henkilön lausunto","text":"Havu pitää toimistotarvikkeiden paperiluetteloita harmaissa mapeissa. Keltaiset välilehdet ovat hänen henkilökohtaisia muistilappujaan puuttuvista tuotenimistä.","from":["arki-havu-luettelo"] },
+        { "id":"detail-arki-havu-varaosat","kind":"henkilön lausunto","text":"Havu käyttää ehjät laatikot uudelleen. Eriparinen kansi kertoo hänelle vain siitä, että laatikko mahtui takaisin hyllyyn.","from":["arki-havu-varaosat"] },
+        { "id":"detail-arki-vilho-poyta","kind":"henkilön lausunto","text":"Vilholla on työpöydällään kaksi kalenteria. Toisessa ovat kokoukset ja toisessa henkilöstön merkkipäivät, sillä hänen mukaansa kahvitilaisuudetkin ansaitsevat oman suunnitelman.","from":["arki-vilho-poyta"] },
+        { "id":"detail-arki-vilho-koriste","kind":"henkilön lausunto","text":"Vilhon työhuoneen hopeinen paperitähti jäi edellisen vuoden taittelukilpailusta. Hän ei ole irrottanut sitä, koska teippi saattaisi viedä maalin mukanaan.","from":["arki-vilho-koriste"] }
+      ]
+    },
+    {
+      "title": "Tutkitut tilat",
+      "facts": [
+        { "id":"havainto-map-halli-yleiskuva","kind":"havainto","text":"Säilytyshallin keskellä on lattiaan maalattu säilytyspaikka ja tunnus JR-01. Reen paikka on tyhjä. Seinän vieressä on koukkuja, suojapeitteitä ja puinen varustepenkki.","from":["map-halli-yleiskuva"] },
+        { "id":"havainto-map-halli-valaistus","kind":"havainto","text":"Hallin työvalot saa päälle sisäänkäynnin vierestä. Ovessa ei ole ikkunaa, joten hallin keskellä olevaa reen paikkaa ei näe suljetun ulko-oven läpi.","from":["map-halli-valaistus"] },
+        { "id":"havainto-map-halli-varusteet","kind":"havainto","text":"Varustepenkillä on taiteltuja suojapeitteitä ja tyhjä tarvikekori. Työvälineet on merkitty penkin reunaan, mutta pelkästä penkistä ei voi päätellä, kuka siellä kävi.","from":["map-halli-varusteet"] },
+        { "id":"havainto-map-tekniikka-yleiskuva","kind":"havainto","text":"Teknisellä osastolla on huoltopöytiä, piirustuskaappi ja taulu avoimille huoltotöille. Pöydät on nimetty työtehtävien mukaan: kalusto, valaistus ja valvonta.","from":["map-tekniikka-yleiskuva"] },
+        { "id":"havainto-map-tekniikka-mittavalineet","kind":"havainto","text":"Kalustopöydällä on mittanauha, kierretulkkeja ja lajiteltuja aluslevyjä. Mittavälineiden vieressä olevassa lapussa lukee ”Palauta mittanauha rullattuna”.","from":["map-tekniikka-mittavalineet"] },
+        { "id":"havainto-map-tekniikka-tyotaulu","kind":"havainto","text":"Yleisten töiden taululla on listattu työpöytäradion antennin vaihto ja varalamppujen laskenta. Reen turvapäätökset eivät kuulu tälle työlistalle.","from":["map-tekniikka-tyotaulu"] },
+        { "id":"havainto-map-tauko-yleiskuva","kind":"havainto","text":"Tonttujen taukotilassa on pitkä pöytä, mukihylly ja korkkitaulu. Taululla on taukovuoroja. Tyhjät mukit ja vanhat laput ovat kaikkien nähtävillä.","from":["map-tauko-yleiskuva"] },
+        { "id":"havainto-map-tauko-huhut","kind":"havainto","text":"Taukotilassa kiertävät arvaukset, että reki vietiin huoltoon tai että se on siirretty kokeita varten. Kukaan taukotilan keskustelijoista ei sano nähneensä itse siirtoa.","from":["map-tauko-huhut"] },
+        { "id":"havainto-map-tauko-ilmoitustaulu","kind":"havainto","text":"Taukovuorolistaan on kiinnitetty lappu, jossa muistutetaan, ettei glögiastiaan saa jättää maustepussia yön yli. Lappua ei ole päivätty.","from":["map-tauko-ilmoitustaulu"] },
+        { "id":"havainto-map-tauko-piparkakut","kind":"havainto","text":"Taukotilan sivupöydän takana on 36 laatikkoa, joiden etiketeissä lukee ”Piparkakut”. Laatikot ovat pinossa. Niiden siirtäjää tai tarkoitusta ei voi selvittää pelkistä etiketeistä.","from":["map-tauko-piparkakut"] },
+        { "id":"havainto-map-turva-yleiskuva","kind":"havainto","text":"Turvallisuusosastolla on vuorotaulu ja kaksi raporttilokeroa: saapuneet ja palautetut. Vartijoiden tavalliset kierrosmerkinnät säilytetään erillään johdon päätöksistä.","from":["map-turva-yleiskuva"] },
+        { "id":"havainto-map-turva-kierroslomake","kind":"havainto","text":"Tyhjässä kierroslomakkeessa on kentät ajalle, kohteelle ja poikkeamalle. Tyhjä lomake ei kerro, kuka oli missäkin paikassa katoamisiltana.","from":["map-turva-kierroslomake"] },
+        { "id":"havainto-map-turva-viestikanava","kind":"havainto","text":"Turvallisuusosaston ilmoitusohjeessa poikkeama kirjataan päivystäjälle. Vartija merkitsee havaintonsa itse ja kertoo erikseen, jos kyse on toiselta kuullusta tiedosta.","from":["map-turva-viestikanava"] },
+        { "id":"havainto-map-varastot-yleiskuva","kind":"havainto","text":"Varastohyllyissä on pakkaustarvikkeita, varaosia ja varasuojia. Hyllynreunassa on tilatunnus ja tuotelappu, ja siirtopöydällä on käyttömerkintöjä varten luettelo.","from":["map-varastot-yleiskuva"] },
+        { "id":"havainto-map-varastot-kirjaustapa","kind":"havainto","text":"Tavallisessa siirtomerkinnässä näkyvät tuotenimi, lukumäärä ja kohdetila. Samannäköistä laatikkoa ei voi tunnistaa sisällöltään ilman nimikettä.","from":["map-varastot-kirjaustapa"] },
+        { "id":"havainto-map-varastot-vaihtokannet","kind":"havainto","text":"Ehjiä laatikoita ja kansia käytetään uudelleen. Yhdessä kannessa on yliviivattu vanha nimike ja sen alla uudempi tarra.","from":["map-varastot-vaihtokannet"] },
+        { "id":"havainto-map-porotalli-yleiskuva","kind":"havainto","text":"Porotallissa on rivissä karsinoita, ruokintapöytä ja valjasnaulakko. Lattialla on puhtaita kuivikkeita. Rudolf kurkottaa uteliaana käytävän suuntaan.","from":["map-porotalli-yleiskuva"] },
+        { "id":"havainto-map-porotalli-valjaat","kind":"havainto","text":"Vetovaljaat riippuvat valjasnaulakossa. Kussakin naulassa on poron nimilappu. Valjaiden nykyinen paikka ei kerro, missä ne olivat jokaisena yön hetkenä.","from":["map-porotalli-valjaat"] },
+        { "id":"havainto-map-porotalli-ruokinta","kind":"havainto","text":"Ruokintataululla on ohjeita vedestä ja heinän jakamisesta. Rudolfin nimen alle on piirretty porkkana ja kirjoitettu ”vain hoitajan luvalla”.","from":["map-porotalli-ruokinta"] },
+        { "id":"havainto-map-toimisto-yleiskuva","kind":"havainto","text":"Johtajan toimistossa on kaksi kalenteria, asiakirjateline ja ilmoitustaulu. Pöydällä on päiväämistä odottavia asiakirjakansia ja huoneen ikkunassa riippuu paperitähti.","from":["map-toimisto-yleiskuva"] },
+        { "id":"havainto-map-toimisto-asiakirjatapa","kind":"havainto","text":"Pöydän lokerot on nimetty ”Päätettäväksi” ja ”Palautettu”. Saapuneista asiakirjoista kirjataan päiväys ennen käsittelyä. Lokeron nimi ei yksin kerro asiakirjan sisältöä.","from":["map-toimisto-asiakirjatapa"] },
+        { "id":"havainto-map-siipi-yleiskuva","kind":"havainto","text":"Vanhassa huoltosiivessä on kuluneita ovikylttejä ja paikoin käytöstä poistettuja tiloja. Käytävän seinässä on vanhoja maalattuja tilatunnuksia, mutta ne eivät kerro huoneiden nykyistä sisältöä.","from":["map-siipi-yleiskuva"] },
+        { "id":"havainto-map-siipi-opasteet","kind":"havainto","text":"Vanhoissa tilatunnuksissa on kirjain ja numero. Uudempi käytössä oleva merkintä voi olla pahvikortissa vanhan tunnuksen päällä. Tunnuksen ja käyttötarkoituksen vertailu onnistuu varastoluetteloista.","from":["map-siipi-opasteet"] },
+        { "id":"havainto-map-siipi-tavarahylly","kind":"havainto","text":"Käytävän yhteisellä hyllyllä on tyhjä peltirasia, vanhoja oven nimikekortteja ja vaihdelamppuja. Hylly ei ole minkään yksittäisen huoneen sisältöluettelo.","from":["map-siipi-tavarahylly"] }
+      ]
+    }
+  ]
+}
