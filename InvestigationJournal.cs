@@ -33,6 +33,7 @@ internal sealed class InvestigationJournal : IDisposable
     private readonly string everydayPath;
     private readonly string questionsPath;
     private readonly string publicationsPath;
+    private readonly string introductionsPath;
     private readonly FileStream lease;
     private Discovery[] entries;
     private readonly HashSet<string> replyFingerprints;
@@ -41,6 +42,7 @@ internal sealed class InvestigationJournal : IDisposable
     private readonly Dictionary<string, CountedQuestion> countedQuestions;
     private readonly Dictionary<string, CountedQuestion> pendingQuestions = new(StringComparer.Ordinal);
     private readonly HashSet<int> publishedDays;
+    private readonly HashSet<string> introductionChannels;
     private bool disposed;
 
     public InvestigationJournal(string path)
@@ -50,6 +52,7 @@ internal sealed class InvestigationJournal : IDisposable
         everydayPath = Path.ChangeExtension(this.path, ".everyday.json");
         questionsPath = Path.ChangeExtension(this.path, ".questions.json");
         publicationsPath = Path.ChangeExtension(this.path, ".published.json");
+        introductionsPath = Path.ChangeExtension(this.path, ".introduction.json");
         Directory.CreateDirectory(Path.GetDirectoryName(this.path)!);
         try
         {
@@ -78,6 +81,8 @@ internal sealed class InvestigationJournal : IDisposable
                 result.Select(question => question.InteractionId).Distinct(StringComparer.Ordinal).Count() == result.Length)
                 .ToDictionary(question => question.InteractionId, StringComparer.Ordinal);
             publishedDays = Read<int>(publicationsPath, result => result.All(day => day is >= 1 and <= 24)).ToHashSet();
+            introductionChannels = Read<string>(introductionsPath, result =>
+                result.All(value => ulong.TryParse(value, out var id) && id != 0)).ToHashSet(StringComparer.Ordinal);
         }
         catch
         {
@@ -138,6 +143,23 @@ internal sealed class InvestigationJournal : IDisposable
 
             Write(publicationsPath, publishedDays.Append(day).Order().ToArray());
             publishedDays.Add(day);
+        }
+    }
+
+    public bool WasIntroductionPublished(string channelId)
+    {
+        lock (gate) return introductionChannels.Contains(channelId);
+    }
+
+    public void RecordIntroductionPublication(string channelId)
+    {
+        lock (gate)
+        {
+            ObjectDisposedException.ThrowIf(disposed, this);
+            if (introductionChannels.Contains(channelId)) return;
+
+            Write(introductionsPath, introductionChannels.Append(channelId).ToArray());
+            introductionChannels.Add(channelId);
         }
     }
 

@@ -8,7 +8,7 @@ try
     {
         Console.WriteLine(story.Introduction);
         Console.WriteLine();
-        Console.WriteLine(story.OpenDoor(1, 1));
+        Console.WriteLine(story.FormatDoor(1));
         return 0;
     }
 
@@ -21,7 +21,8 @@ try
 
     string token = Required("DISCORD_TOKEN");
     string guildId = DiscordId("DISCORD_GUILD_ID");
-    string channelId = DiscordId("DISCORD_CHANNEL_ID");
+    string publicationChannelId = DiscordChannelId("DISCORD_PUBLICATION_CHANNEL_ID");
+    string questionChannelId = DiscordChannelId("DISCORD_QUESTION_CHANNEL_ID");
     int year = ParseNumber("CALENDAR_YEAR", "2026", 2000, 9999);
     int? previewDay = Read("PREVIEW_DAY") is null ? null : ParseNumber("PREVIEW_DAY", "0", 0, 24);
     if (previewDay is int day) Console.WriteLine($"Esikatselu on käytössä. Kalenteripäivä: {day}.");
@@ -35,7 +36,8 @@ try
 
     using var discordHttp = new HttpClient { BaseAddress = new("https://discord.com/api/v10/"), Timeout = TimeSpan.FromSeconds(12) };
     discordHttp.DefaultRequestHeaders.UserAgent.ParseAdd("DiscordBot (https://localhost/jouluarvoitus, 1.0)");
-    var bot = new DiscordBot(discordHttp, token, guildId, channelId, story, new Calendar(year, previewDay), matcher, journal);
+    var bot = new DiscordBot(discordHttp, token, guildId, publicationChannelId, questionChannelId,
+        story, new Calendar(year, previewDay), matcher, journal);
     var gatewayUri = await bot.RegisterAsync(stopping.Token);
     var publications = previewDay.HasValue ? Task.CompletedTask : bot.RunDailyPublicationsAsync(stopping.Token);
     try { await new DiscordGateway(token, gatewayUri, bot.HandleAsync).RunAsync(stopping.Token); }
@@ -63,6 +65,8 @@ static string Required(string key) => Read(key) ?? throw new InvalidOperationExc
 static string DiscordId(string key) => ulong.TryParse(Required(key), out var id) && id != 0
     ? id.ToString(System.Globalization.CultureInfo.InvariantCulture)
     : throw new InvalidOperationException($"{key} ei ole kelvollinen Discord-tunniste.");
+static string DiscordChannelId(string key) => DiscordId(Read(key) is null && Read("DISCORD_CHANNEL_ID") is not null
+    ? "DISCORD_CHANNEL_ID" : key);
 static int ParseNumber(string key, string fallback, int min, int max) => int.TryParse(Read(key) ?? fallback, out int value) && value >= min && value <= max
     ? value : throw new InvalidOperationException($"Arvon {key} pitää olla välillä {min}–{max}.");
 

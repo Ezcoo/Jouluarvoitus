@@ -1,12 +1,10 @@
 # Korvatunturin mysteeri – kadonneen joulureen arvoitus
 
-C#- ja .NET 10 -Discord-botti yhden pelikanavan joulukalenterimysteeriin. Joulupukin pääreki JR-01 katoaa lukitusta säilytyshallista. Hallin sivupaikoilla on useita käyttövalmiita vararekiä. Paikalle jätetty nimetön viesti pyytää lukemaan liitteen 4. Tarinassa on 24 luukkua, kuusi kuulusteltavaa hahmoa, kaksi tutkittavaa aluetta ja todistearkisto. Pelaajat voivat verrata lausuntoja, jakaa havaintoja ja esittää yhteisen ratkaisun pelikanavalla. Ratkaisun voi päätellä ennen aattoa.
+C#- ja .NET 10 -Discord-botti joulukalenterimysteeriin. Joulupukin pääreki JR-01 katoaa lukitusta säilytyshallista. Hallin sivupaikoilla on useita käyttövalmiita vararekiä. Paikalle jätetty nimetön viesti pyytää lukemaan liitteen 4. Tarinassa on 24 luukkua, kuusi kuulusteltavaa hahmoa, kaksi tutkittavaa aluetta ja todistearkisto. Pelaajat voivat verrata lausuntoja, jakaa havaintoja ja esittää yhteisen ratkaisun kyselykanavalla. Ratkaisun voi päätellä ennen aattoa.
 
 | Komento | Mitä se tekee |
 | --- | --- |
-| `/mysteeri aloitus` | Näyttää lähtötilanteen ja kuulusteltavat lähteet. |
-| `/mysteeri luukku` | Näyttää tuoreimman avatun luukun. `päivä`-kentällä voi lukea aiemman luukun. |
-| `/mysteeri kysy` | Puhuteltu tai `lähde`-kentästä valittu hahmo vastaa itse. Ilman puhuttelua tai lähdevalintaa botti hakee kaikista lähteistä. |
+| `/mysteeri kysy` | Käytetään kyselykanavalla. Puhuteltu tai `lähde`-kentästä valittu hahmo vastaa itse. Ilman puhuttelua tai lähdevalintaa botti hakee kaikista lähteistä. |
 
 Kysy esimerkiksi *”Mitä hallista löytyi?”* tai *”Noki, milloin huomasit reen kadonneen?”* Jälkimmäiseen vastaa Noki omien tietojensa perusteella. Hän voi kertoa, ettei tiedä asiasta. `lähde`-kentällä voi myös valita hahmon tai paikan. Jos puhuttelet useampaa hahmoa, valitse kuka heistä vastaa. Täsmällinen tutkimuspyyntö voi paljastaa vihjeen ennen sen luukkua. Botti näyttää kysymyksen vastauksensa alussa ja lisää **Lähde**-riville valitun lähteen tai puhutellun hahmon nimen.
 
@@ -16,9 +14,9 @@ Kartassa näkyvät tilat löytyvät `/mysteeri kysy` -komennon `lähde`-kentäst
 
 ## Käynnistys
 
-1. Luo sovellus [Discord Developer Portalissa](https://discord.com/developers/applications) ja kopioi sen botin token **Bot**-sivulta. Valitse **Installation**-kohdassa **Guild Install** ja lisää `bot` sekä `applications.commands`. Asenna sovellus palvelimelle Discordin asennuslinkillä. Anna botille pelikanavalla **View Channel**- ja **Send Messages** -oikeudet. Jätä **Interactions Endpoint URL** tyhjäksi, koska botti vastaanottaa komennot Discordin Gatewayn kautta.
-2. Ota Discordissa kehittäjätila käyttöön ja kopioi palvelimen sekä pelikanavan tunnisteet. Luo myös [OpenAI API -avain](https://platform.openai.com/api-keys) projektiin, jossa API-käyttö on käytössä.
-3. Kopioi asetuspohja ja täytä `DISCORD_TOKEN`, `DISCORD_GUILD_ID`, `DISCORD_CHANNEL_ID` ja `OPENAI_API_KEY`. Aseta halutessasi `CALENDAR_YEAR` tai käytä oletusta 2026.
+1. Luo sovellus [Discord Developer Portalissa](https://discord.com/developers/applications) ja kopioi sen botin token **Bot**-sivulta. Valitse **Installation**-kohdassa **Guild Install** ja lisää `bot` sekä `applications.commands`. Asenna sovellus palvelimelle Discordin asennuslinkillä. Anna botille julkaisu- ja kyselykanavalla **View Channel**- ja **Send Messages** -oikeudet. Jätä **Interactions Endpoint URL** tyhjäksi, koska botti vastaanottaa komennot Discordin Gatewayn kautta.
+2. Ota Discordissa kehittäjätila käyttöön ja kopioi palvelimen sekä julkaisu- ja kyselykanavan tunnisteet. Luo myös [OpenAI API -avain](https://platform.openai.com/api-keys) projektiin, jossa API-käyttö on käytössä.
+3. Kopioi asetuspohja ja täytä `DISCORD_TOKEN`, `DISCORD_GUILD_ID` ja `OPENAI_API_KEY`. Aseta julkaisukanavan tunniste kenttään `DISCORD_PUBLICATION_CHANNEL_ID` ja kyselykanavan tunniste kenttään `DISCORD_QUESTION_CHANNEL_ID`. Vanha `DISCORD_CHANNEL_ID` toimii oletuksena niille kanava-asetuksille, jotka jätetään tyhjiksi. Aseta halutessasi `CALENDAR_YEAR` tai käytä oletusta 2026.
 
    ```sh
    cp .env.example .env
@@ -33,13 +31,13 @@ Kartassa näkyvät tilat löytyvät `/mysteeri kysy` -komennon `lähde`-kentäst
    dotnet run --configuration Release
    ```
 
-Botti rekisteröi `/mysteeri`-komennon määritetylle palvelimelle käynnistyessään. Luukut avautuvat komennolla 1.–24. joulukuuta keskiyöllä Suomen aikaa. Botti julkaisee päivän luukun pelikanavalle automaattisesti klo 19.00 Suomen aikaa. Jos botti käynnistyy julkaisuaikaa myöhemmin samana iltana, se lähettää vielä julkaisemattoman päivän luukun. Aiemmat luukut voi lukea komennolla. Esikatselutilassa (`PREVIEW_DAY`) automaattijulkaisu on pois päältä.
+Botti rekisteröi `/mysteeri`-komennon määritetylle palvelimelle käynnistyessään. Botti lähettää alkutiedon kerran julkaisukanavalle 1. joulukuuta tai ensimmäisellä käynnistyskerralla sen jälkeen pelikauden aikana. Botti julkaisee päivän luukun julkaisukanavalle 1.–24. joulukuuta klo 19.00 Helsingin aikaa. Jos botti käynnistyy myöhemmin samana iltana, se lähettää vielä julkaisemattoman päivän luukun. Aiemmat luukut löytyvät julkaisukanavan viestihistoriasta. Pelaajat esittävät kysymykset kyselykanavalla komennolla `/mysteeri kysy`. Esikatselutilassa (`PREVIEW_DAY`) automaattijulkaisu on pois päältä.
 
 ## Botin sisäinen tutkintamuisti
 
 Botti tallentaa paljastuneet havainnot JSON-muodossa Discord-palvelinta ja kalenterivuotta kohti. Hahmon vastauksesta tallentuvat vain ne yksittäiset havainnot, jotka hän kertoi. Merkintään tallennetaan havainnon tunniste ja sen paljastaneen vihjeen tunniste sekä havainnon teksti. Aiempi havainto voi auttaa jatkokysymyksessä avaamatta saman vihjeen muita tietoja. Luukkujen avautumisajat määräytyvät päivämäärän perusteella.
 
-Jokaisella pelaajalla on kymmenen onnistunutta `/mysteeri kysy` -vastausta päivässä. Uusi kiintiö alkaa klo 5.00 Helsingin aikaa. Esimerkiksi klo 4.59 lähetetty kysymys kuuluu vielä edelliseen kiintiöön, vaikka botti vastaisi vasta viiden jälkeen. Kiintiö kuluu, kun Discord vastaanottaa varsinaisen vastauksen. Käytetyt kysymykset tallentuvat tiedostoon `investigation-<palvelintunnus>-<vuosi>.questions.json` pelaajatunnisteen tiivisteellä ja onnistuneen komennon tunnisteella. Kysymystekstejä ei tallenneta. Automaattisesti julkaistut päivät tallentuvat vastaavasti `.published.json`-tiedostoon. Esikatselulla on erillinen kysymyskiintiö.
+Jokaisella pelaajalla on kolme onnistunutta `/mysteeri kysy` -vastausta päivässä. Uusi kiintiö alkaa klo 5.00 Helsingin aikaa. Esimerkiksi klo 4.59 lähetetty kysymys kuuluu vielä edelliseen kiintiöön, vaikka botti vastaisi vasta viiden jälkeen. Kiintiö kuluu, kun Discord vastaanottaa varsinaisen vastauksen. Käytetyt kysymykset tallentuvat tiedostoon `investigation-<palvelintunnus>-<vuosi>.questions.json` pelaajatunnisteen tiivisteellä ja onnistuneen komennon tunnisteella. Kysymystekstejä ei tallenneta. Automaattisesti julkaistut luukut tallentuvat `.published.json`-tiedostoon ja alkutiedon julkaisukanava `.introduction.json`-tiedostoon. Esikatselulla on erillinen kysymyskiintiö.
 
 Tallennustiedosto on oletuksena `data/investigation-<palvelintunnus>-<vuosi>.json` botin työkansiossa. Käynnistä botti samasta työkansiosta tai aseta `MYSTERY_DATA_DIR` käyttämään pysyvän kansion absoluuttista polkua. Jos botti ajetaan kontissa, liitä tallennuskansio pysyvään taltioon. Varmuuskopioi JSON-tiedosto siirtäessäsi botin toiselle koneelle. Kun `PREVIEW_DAY` on käytössä, löydöt tallentuvat erilliseen `-preview.json`-tiedostoon.
 

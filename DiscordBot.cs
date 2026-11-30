@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 namespace Jouluarvoitus;
 
 internal sealed class DiscordBot(
-    HttpClient http, string token, string guildId, string channelId,
+    HttpClient http, string token, string guildId, string publicationChannelId, string questionChannelId,
     Story story, Calendar calendar, QuestionMatcher matcher, InvestigationJournal journal)
 {
     private const string CommandName = "mysteeri";
@@ -20,6 +20,7 @@ internal sealed class DiscordBot(
         .ToDictionary(source => source.Id, source => source.Name);
     private readonly CharacterAddressing addressing = new(story.Sources);
     private DateOnly? deliveredPublication;
+    private bool deliveredIntroduction;
 
     public async Task<Uri> RegisterAsync(CancellationToken cancellation)
     {
@@ -28,14 +29,8 @@ internal sealed class DiscordBot(
         var command = new
         {
             name = CommandName, type = 1, description = "Tutki joulureen katoamista",
-            options = new object[]
+            options = new[]
             {
-                new { type = 1, name = "aloitus", description = "Lue lähtötilanne ja katso tutkinnan kohteet" },
-                new
-                {
-                    type = 1, name = "luukku", description = "Lue päivän tai aiemman päivän aineisto",
-                    options = new[] { new { type = 4, name = "päivä", description = "Luukun numero (oletuksena uusin)", min_value = 1, max_value = 24 } }
-                },
                 new
                 {
                     type = 1, name = "kysy", description = "Kysy mysteeristä omin sanoin",
@@ -76,18 +71,37 @@ internal sealed class DiscordBot(
         {
             while (!cancellation.IsCancellationRequested)
             {
-                try { await PublishDailyClueAsync(DateTimeOffset.UtcNow, cancellation); }
+                try
+                {
+                    var now = DateTimeOffset.UtcNow;
+                    await PublishIntroductionAsync(now, cancellation);
+                    await PublishDailyClueAsync(now, cancellation);
+                }
                 catch (Exception error) when (!cancellation.IsCancellationRequested &&
                     error is HttpRequestException or IOException or UnauthorizedAccessException or OperationCanceledException)
                 {
-                    Console.Error.WriteLine($"Päivän luukun julkaisu epäonnistui ({error.GetType().Name}). Yritetään uudelleen.");
+                    Console.Error.WriteLine($"Alkutiedon tai luukun julkaisu epäonnistui ({error.GetType().Name}). Yritetään uudelleen.");
                 }
 
-                long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-                await Task.Delay(TimeSpan.FromMilliseconds(60_000 - now % 60_000), cancellation);
+                long milliseconds = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                await Task.Delay(TimeSpan.FromMilliseconds(60_000 - milliseconds % 60_000), cancellation);
             }
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { }
+    }
+
+    internal async Task PublishIntroductionAsync(DateTimeOffset now, CancellationToken cancellation)
+    {
+        if (calendar.IntroductionPublicationYear(now) is not { } year || journal.WasIntroductionPublished(publicationChannelId)) return;
+
+        if (!deliveredIntroduction)
+        {
+            await PublishMessageAsync(IntroductionForPlayers(), FormattableString.Invariant($"aloitus:{year}"), cancellation);
+            deliveredIntroduction = true;
+        }
+
+        journal.RecordIntroductionPublication(publicationChannelId);
+        Console.WriteLine("Mysteerin alkutieto julkaistiin julkaisukanavalle.");
     }
 
     internal async Task PublishDailyClueAsync(DateTimeOffset now, CancellationToken cancellation)
@@ -96,20 +110,34 @@ internal sealed class DiscordBot(
 
         if (deliveredPublication != date)
         {
-            string nonceKey = FormattableString.Invariant($"{channelId}:{date:yyyyMMdd}");
-            string nonce = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(nonceKey)).AsSpan(0, 12));
-            await SendAsync(HttpMethod.Post, $"channels/{channelId}/messages", new
-            {
-                content = story.OpenDoor(date.Day, date.Day),
-                nonce,
-                enforce_nonce = true,
-                allowed_mentions = new { parse = Array.Empty<string>() }
-            }, cancellation, authenticate: true);
+            await PublishMessageAsync(story.FormatDoor(date.Day), FormattableString.Invariant($"{date:yyyyMMdd}"), cancellation);
             deliveredPublication = date;
         }
 
         journal.RecordPublication(date.Day);
-        Console.WriteLine($"Luukku {date.Day} julkaistiin pelikanavalle.");
+        Console.WriteLine($"Luukku {date.Day} julkaistiin julkaisukanavalle.");
+    }
+
+    private Task<JsonElement> PublishMessageAsync(string content, string publicationKey, CancellationToken cancellation)
+    {
+        string nonceKey = $"{publicationChannelId}:{publicationKey}";
+        string nonce = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(nonceKey)).AsSpan(0, 12));
+        return SendAsync(HttpMethod.Post, $"channels/{publicationChannelId}/messages", new
+        {
+            content,
+            nonce,
+            enforce_nonce = true,
+            allowed_mentions = new { parse = Array.Empty<string>() }
+        }, cancellation, authenticate: true);
+    }
+
+    private string IntroductionForPlayers()
+    {
+        string content = story.Introduction;
+        if (publicationChannelId == questionChannelId) return content;
+
+        string directions = $"\n\nKyselykanava on <#{questionChannelId}>.";
+        return content.Length + directions.Length <= DiscordMessageLimit ? content + directions : content;
     }
 
     private async Task HandleCommandAsync(JsonElement interaction, CancellationToken cancellation)
@@ -122,51 +150,43 @@ internal sealed class DiscordBot(
         var callback = $"interactions/{interaction.GetProperty("id").GetString()}/{interactionToken}/callback";
         string? actualChannel = interaction.TryGetProperty("channel_id", out var id) ? id.GetString() :
             interaction.TryGetProperty("channel", out var channel) ? channel.GetProperty("id").GetString() : null;
-        if (!interaction.TryGetProperty("guild_id", out var guild) || guild.GetString() != guildId || actualChannel != channelId)
+        if (!data.TryGetProperty("options", out var commands) || commands.GetArrayLength() == 0 ||
+            commands[0].GetProperty("name").GetString() != "kysy")
         {
-            await ReplyAsync(callback, $"Mysteerin pelikanava on <#{channelId}>.", cancellation, ephemeral: true);
+            await ReplyAsync(callback, $"Alkutieto ja luukut julkaistaan automaattisesti kanavalla <#{publicationChannelId}>.",
+                cancellation, ephemeral: true);
+            return;
+        }
+        if (!interaction.TryGetProperty("guild_id", out var guild) || guild.GetString() != guildId || actualChannel != questionChannelId)
+        {
+            await ReplyAsync(callback, $"Kysymykset esitetään kyselykanavalla <#{questionChannelId}>.", cancellation, ephemeral: true);
             return;
         }
 
-        var command = data.GetProperty("options")[0];
+        var command = commands[0];
         var options = command.TryGetProperty("options", out var entries)
             ? entries.EnumerateArray().ToDictionary(entry => entry.GetProperty("name").GetString()!, entry => entry.GetProperty("value"))
             : new Dictionary<string, JsonElement>();
-        int day = calendar.OpenThrough(DateTimeOffset.UtcNow);
-        switch (command.GetProperty("name").GetString())
+        var sourceId = options.TryGetValue("lähde", out var chosenSource) ? chosenSource.GetString() : null;
+        string? question = options.TryGetValue("kysymys", out var entry) ? entry.GetString()?.Trim() : null;
+        if (string.IsNullOrEmpty(question) || (sourceId is not null && !story.Sources.Any(source => source.Id == sourceId)))
         {
-            case "aloitus":
-                await ReplyAsync(callback, story.Introduction, cancellation);
-                break;
-            case "luukku":
-                int requestedDay = options.TryGetValue("päivä", out var chosenDay) ? chosenDay.GetInt32() : Math.Max(day, 1);
-                await ReplyAsync(callback, story.OpenDoor(requestedDay, day), cancellation);
-                break;
-            case "kysy":
-                var sourceId = options.TryGetValue("lähde", out var chosenSource) ? chosenSource.GetString() : null;
-                var question = options["kysymys"].GetString()!.Trim();
-                if (question.Length == 0 || (sourceId is not null && !story.Sources.Any(source => source.Id == sourceId)))
-                {
-                    await ReplyAsync(callback, "Kirjoita kysymys. Voit halutessasi rajata sen yhteen lähteeseen.", cancellation, ephemeral: true);
-                    return;
-                }
-                var addressed = addressing.FindRecipients(question);
-                if (sourceId is not null && addressed.Length > 0 && !addressed.Contains(sourceId))
-                {
-                    await ReplyAsync(callback, "Valittu lähde ja kysymyksessä puhuteltu hahmo eroavat. Valitse sama hahmo tai jätä `lähde` tyhjäksi.", cancellation, ephemeral: true);
-                    return;
-                }
-                if (sourceId is null && addressed.Length > 1)
-                {
-                    await ReplyAsync(callback, "Kysymyksessä on useampi puhuteltu hahmo. Valitse `lähde`-kentästä, kenen haluat vastaavan.", cancellation, ephemeral: true);
-                    return;
-                }
-                await AnswerQuestionAsync(callback, interaction, question, sourceId ?? addressed.SingleOrDefault(), day, cancellation);
-                break;
-            default:
-                await ReplyAsync(callback, "Valitse `/mysteeri aloitus`, `/mysteeri luukku` tai `/mysteeri kysy`.", cancellation, ephemeral: true);
-                break;
+            await ReplyAsync(callback, "Kirjoita kysymys. Voit halutessasi rajata sen yhteen lähteeseen.", cancellation, ephemeral: true);
+            return;
         }
+        var addressed = addressing.FindRecipients(question);
+        if (sourceId is not null && addressed.Length > 0 && !addressed.Contains(sourceId))
+        {
+            await ReplyAsync(callback, "Valittu lähde ja kysymyksessä puhuteltu hahmo eroavat. Valitse sama hahmo tai jätä `lähde` tyhjäksi.", cancellation, ephemeral: true);
+            return;
+        }
+        if (sourceId is null && addressed.Length > 1)
+        {
+            await ReplyAsync(callback, "Kysymyksessä on useampi puhuteltu hahmo. Valitse `lähde`-kentästä, kenen haluat vastaavan.", cancellation, ephemeral: true);
+            return;
+        }
+        int day = calendar.OpenThrough(DateTimeOffset.UtcNow);
+        await AnswerQuestionAsync(callback, interaction, question, sourceId ?? addressed.SingleOrDefault(), day, cancellation);
     }
 
     private async Task AnswerQuestionAsync(string callback, JsonElement interaction, string question, string? sourceId, int day, CancellationToken cancellation)
@@ -178,7 +198,7 @@ internal sealed class DiscordBot(
 
         if (day == 0)
         {
-            await ReplyAsync(callback, questionHeader + "Kuulustelut alkavat 1. joulukuuta. Lähtötilanteen saat komennolla `/mysteeri aloitus`.", cancellation);
+            await ReplyAsync(callback, questionHeader + $"Kuulustelut alkavat 1. joulukuuta. Alkutieto julkaistaan kanavalla <#{publicationChannelId}>.", cancellation);
             return;
         }
 
