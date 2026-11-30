@@ -21,7 +21,7 @@ internal enum QuestionReservation { Accepted, InProgress, LimitReached, Duplicat
 
 internal sealed class InvestigationJournal : IDisposable
 {
-    public const int QuestionLimit = 10;
+    public const int QuestionLimit = 3;
     private static readonly JsonSerializerOptions Json = new(JsonSerializerOptions.Web)
     {
         WriteIndented = true,
